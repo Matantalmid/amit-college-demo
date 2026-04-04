@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>המכללה הטכנולוגית אמי"ת פתח תקווה</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Heebo', sans-serif;
+            direction: rtl;
+            color: #333333;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* ========== COLORS ========== */
+        :root {
+            --primary-navy: #16365D;
+            --amit-blue: #6EC1E4;
+            --amit-green: #61CE70;
+            --warm-orange: #D97757;
+            --heading-color: #013475;
+            --text-color: #333333;
+            --light-bg: #F5F7FA;
+            --white: #FFFFFF;
+            --dark-navy: #0B1D33;
+        }
+
+        /* ========== NAVBAR ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            background: white;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: box-shadow 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-logo {
+            flex-shrink: 0;
+            order: 3;
+        }
+
+        .nav-logo img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            order: 2;
+            flex: 1;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .nav-links a, .nav-links button {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 15px;
+            font-weight: 500;
+            border: none;
+            background: none;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--amit-blue);
+        }
+
+        .nav-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 10px 0;
+            top: 100%;
+            right: 0;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+
+        .nav-dropdown:hover .nav-dropdown-content {
+            display: block;
+        }
+
+        .nav-dropdown-content a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .nav-dropdown-content a:hover {
+            background-color: var(--light-bg);
+        }
+
+        .nav-cta {
+            order: 1;
+        }
+
+        .btn-register-nav {
+            background-color: var(--amit-blue);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 14px;
+            font-family: 'Heebo', sans-serif;
+        }
+
+        .btn-register-nav:hover {
+            background-color: #5db5d8;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        main {
+            margin-top: 70px;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            height: 85vh;
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c7f1?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(22, 54, 93, 0.7);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--amit-blue);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            font-family: 'Heebo', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background-color: #5db5d8;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            border: 2px solid white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Heebo', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary-navy);
+        }
+
+        /* ========== VALUE CARDS ========== */
+        .value-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: -60px auto 0;
+            padding: 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--amit-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .value-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--heading-color);
+        }
+
+        .value-card p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ========== STATS SECTION ========== */
+        .stats-section {
+            background: white;
+            padding: 60px 40px;
+            margin-top: 80px;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 16px;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about-section {
+            background: var(--light-bg);
+            padding: 80px 40px;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-images img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .about-content {
+            padding-right: 20px;
+        }
+
+        .section-label {
+            color: var(--amit-blue);
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--heading-color);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--amit-blue);
+            margin-top: 15px;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--amit-blue);
+            padding: 12px 30px;
+            border: 2px solid var(--amit-blue);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: 'Heebo', sans-serif;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--amit-blue);
+            color: white;
+        }
+
+        /* ========== FACILITIES SECTION ========== */
+        .facilities-section {
+            background: white;
+            padding: 80px 40px;
+        }
+
+        .facilities-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .facilities-header h2 {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--heading-color);
+            margin-bottom: 15px;
+        }
+
+        .facilities-header p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .facility-card {
+            position: relative;
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            group: 'facility';
+        }
+
+        .facility-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .facility-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .facility-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+            padding: 20px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* ========== WHY CHOOSE US SECTION ========== */
+        .why-section {
+            background: var(--light-bg);
+            padding: 80px 40px;
+        }
+
+        .why-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .why-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--amit-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--heading-color);
+            margin-bottom: 8px;
+        }
+
+        .feature-text p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .why-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        /* ========== PROGRAMS SECTION ========== */
+        .programs-section {
+            background: white;
+            padding: 80px 40px;
+        }
+
+        .programs-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .programs-header h2 {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--heading-color);
+            margin-bottom: 15px;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .program-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .program-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .program-content {
+            padding: 30px;
+        }
+
+        .program-content h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--heading-color);
+            margin-bottom: 8px;
+        }
+
+        .program-subtitle {
+            font-size: 14px;
+            color: var(--amit-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .program-content p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .program-link {
+            color: var(--amit-blue);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .program-link:hover {
+            color: var(--heading-color);
+        }
+
+        /* ========== MECHINA SECTION ========== */
+        .mechina-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ========== GALLERY STRIP ========== */
+        .gallery-strip {
+            display: flex;
+            gap: 0;
+            margin-bottom: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .gallery-item {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ========== TESTIMONIALS SECTION ========== */
+        .testimonials-section {
+            background: rgba(110, 193, 228, 0.08);
+            padding: 80px 40px;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .testimonials-header h2 {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--heading-color);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .quote-mark {
+            font-size: 60px;
+            color: var(--amit-blue);
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            font-style: italic;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--amit-blue), var(--primary-navy));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .author-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--heading-color);
+            margin-bottom: 3px;
+        }
+
+        .author-info p {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            background: var(--primary-navy);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-form input {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Heebo', sans-serif;
+            min-width: 300px;
+        }
+
+        .cta-form button {
+            padding: 12px 30px;
+            background-color: var(--amit-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-family: 'Heebo', sans-serif;
+        }
+
+        .cta-form button:hover {
+            background-color: #5db5d8;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--dark-navy);
+            color: white;
+            padding: 60px 40px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--amit-blue);
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 15px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* ========== INNER PAGE HERO ========== */
+        .inner-hero {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .inner-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(22, 54, 93, 0.65);
+            z-index: 1;
+        }
+
+        .inner-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .inner-hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .inner-hero p {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* ========== MAJOR PAGE CONTENT ========== */
+        .major-hero {
+            background: url('https://images.unsplash.com/photo-1492538368677-f6e0afe31dcc?w=1600&q=80');
+        }
+        .major-hero-tachbura {
+            background: url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1600&q=80') !important;
+        }
+        .major-hero-taasia {
+            background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80') !important;
+        }
+        .major-hero-machines {
+            background: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1600&q=80') !important;
+        }
+        .hero-register {
+            background: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1600&q=80') !important;
+        }
+        .hero-faq {
+            background: url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=1600&q=80') !important;
+        }
+        .hero-alumni {
+            background: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1600&q=80') !important;
+        }
+        .hero-about {
+            background: url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600&q=80') !important;
+        }
+        .hero-contact {
+            background: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1600&q=80') !important;
+        }
+        .hero-campus {
+            background: url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=1600&q=80') !important;
+        }
+
+        .major-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .major-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .major-list {
+            list-style: none;
+        }
+
+        .major-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .major-list li:last-child {
+            border-bottom: none;
+        }
+
+        .major-list-icon {
+            color: var(--amit-blue);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .major-list-text {
+            flex: 1;
+        }
+
+        .major-section h2 {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--heading-color);
+            margin-bottom: 30px;
+        }
+
+        .major-section h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--heading-color);
+            margin: 30px 0 15px;
+        }
+
+        .major-section p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* ========== REGISTER PAGE ========== */
+        .register-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--heading-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Heebo', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--amit-blue);
+            box-shadow: 0 0 0 3px rgba(110, 193, 228, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--amit-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-family: 'Heebo', sans-serif;
+        }
+
+        .form-button:hover {
+            background-color: #5db5d8;
+        }
+
+        .form-success {
+            display: none;
+            background: #f0fff4;
+            border: 2px solid var(--amit-green);
+            color: #22543d;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        /* ========== FAQ PAGE ========== */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .faq-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .faq-filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            color: var(--text-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: 'Heebo', sans-serif;
+        }
+
+        .faq-filter-btn.active {
+            border-color: var(--amit-blue);
+            background-color: var(--amit-blue);
+            color: white;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: #f9f9f9;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: #f0f0f0;
+        }
+
+        .faq-toggle {
+            color: var(--amit-blue);
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(90deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #ddd;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .nav-links {
+                gap: 20px;
+            }
+
+            .programs-grid,
+            .testimonials-grid,
+            .value-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .facilities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            .why-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+                height: 60px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .value-cards {
+                grid-template-columns: 1fr;
+                margin: -40px 20px 0;
+            }
+
+            .programs-grid,
+            .testimonials-grid,
+            .facilities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-container,
+            .why-container,
+            .major-two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mechina-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-strip {
+                height: 150px;
+            }
+
+            .inner-hero h1 {
+                font-size: 32px;
+            }
+
+            .cta-form {
+                flex-direction: column;
+            }
+
+            .cta-form input {
+                min-width: 100%;
+            }
+        }
+
+        /* ========== UTILITY ========== */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-cta">
+            <button class="btn-register-nav" onclick="showPage('register')">הרשמה</button>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home'); return false;">בית</a></li>
+            <li class="nav-dropdown">
+                <button>מגמות</button>
+                <div class="nav-dropdown-content">
+                    <a href="#" onclick="showPage('major-tachbura'); return false;">תחבורה מתקדמת</a>
+                    <a href="#" onclick="showPage('major-taasia'); return false;">תעשיה וניהול</a>
+                    <a href="#" onclick="showPage('major-machines'); return false;">מכונות</a>
+                </div>
+            </li>
+            <li class="nav-dropdown">
+                <button>מכינות</button>
+                <div class="nav-dropdown-content">
+                    <a href="#" onclick="showPage('mechina-banim'); return false;">מכינה בנים</a>
+                    <a href="#" onclick="showPage('mechina-banot'); return false;">מכינה בנות</a>
+                </div>
+            </li>
+            <li><a href="#" onclick="showPage('about'); return false;">אודות</a></li>
+            <li><a href="#" onclick="showPage('alumni'); return false;">בוגרים</a></li>
+            <li><a href="#" onclick="showPage('faq'); return false;">שאלות נפוצות</a></li>
+            <li><a href="#" onclick="showPage('contact'); return false;">צור קשר</a></li>
+        </ul>
+
+        <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer; display:flex; align-items:center; gap:10px;">
+            <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#16365D,#6EC1E4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;">א</div>
+            <div>
+                <div style="font-weight:700;font-size:14px;color:#16365D;line-height:1.2;">המכללה הטכנולוגית</div>
+                <div style="font-size:11px;color:#6EC1E4;font-weight:500;">אמי"ת פתח תקווה</div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page-section active">
+            <!-- HERO -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>25+ שנות הצלחה</h1>
+                    <p>המכללה הטכנולוגית אמי"ת פתח תקווה מכשירה את דור המנהיגים הבא</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="showPage('register')">הרשמה לשנה"ל תשפ"ז</button>
+                        <button class="btn-secondary" onclick="showPage('campus')">גלו את הקמפוס</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VALUE CARDS -->
+            <section class="value-cards">
+                <div class="value-card">
+                    <div class="value-icon">⊕</div>
+                    <h3>החזון שלנו</h3>
+                    <p>המשך את החזון של המכללה לשלוח טכנולוגים מנהיגים המגדלים את מדינת ישראל</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">◉</div>
+                    <h3>הגישה שלנו</h3>
+                    <p>למידה חוויתית המשלבת תאוריה עם פרקטיקה, בעבודה צמודה עם התעשייה</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">✦</div>
+                    <h3>השיתופים שלנו</h3>
+                    <p>שיתוף פעולה עם חברות הנדסה מובילות בישראל ובעולם</p>
+                </div>
+            </section>
+
+            <!-- STATS -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4><span class="counter" data-target="30">0</span>+</h4>
+                        <p>שנות ניסיון</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4><span class="counter" data-target="500">0</span>+</h4>
+                        <p>בוגרים בשנה</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4><span class="counter" data-target="95">0</span>%</h4>
+                        <p>שיעור השמה</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4><span class="counter" data-target="7">0</span></h4>
+                        <p>מכללות ברשת</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT -->
+            <section class="about-section">
+                <div class="about-container">
+                    <div class="about-images">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=600&q=80" alt="בניין המכללה">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80" alt="מעבדה">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80" alt="סטודנטים בשיעור">
+                        <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=600&q=80" alt="טקס סיום">
+                    </div>
+                    <div class="about-content">
+                        <p class="section-label">אודות המכללה</p>
+                        <h2 class="section-title">בונים את מנהיגי המחר</h2>
+                        <p>המכללה הטכנולוגית אמי"ת בפתח תקווה היא מוסד חינוך המתמחה בהנדסה וטכנולוגיה. במשך יותר מ-30 שנה, אנחנו מכשירים מנהלים טכנולוגיים שמשנים את תעשיית הרכב, הייצור וההנדסה בישראל.</p>
+                        <p>הלימודים שלנו משלבים תאוריה מוצקה עם חוויות מעשיות בשטח, בשיתוף פעולה הדוק עם תעשייה הנדסית מובילה. כל בוגר משלנו יוצא עם סמכויות מובילות, מעשיות וערכיות.</p>
+                        <button class="btn-outline" onclick="showPage('about')">קראו עוד</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FACILITIES -->
+            <section class="facilities-section">
+                <div class="facilities-header">
+                    <h2>המתקנים שלנו</h2>
+                    <p>מתקנים מודרניים המאפשרים למידה חוויתית מעשית</p>
+                </div>
+                <div class="facilities-grid">
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1580894894513-541e068a3e2b?w=800&q=80" alt="מעבדת תחבורה">
+                        <div class="facility-overlay">מעבדת תחבורה</div>
+                    </div>
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=800&q=80" alt="מעבדת תעשייה">
+                        <div class="facility-overlay">מעבדת תעשייה</div>
+                    </div>
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?w=800&q=80" alt="מעבדת מכונות">
+                        <div class="facility-overlay">מעבדת מכונות</div>
+                    </div>
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="כיתות לימוד">
+                        <div class="facility-overlay">כיתות לימוד</div>
+                    </div>
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80" alt="הקמפוס">
+                        <div class="facility-overlay">הקמפוס</div>
+                    </div>
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="חדר כושר">
+                        <div class="facility-overlay">חדר כושר</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHY CHOOSE US -->
+            <section class="why-section">
+                <div class="why-container">
+                    <div>
+                        <h2 class="section-title" style="margin-bottom: 40px;">למה לבחור בנו?</h2>
+                        <p style="margin-bottom: 30px; color: #666;">מה מבדיל אותנו מכל מוסד אחר</p>
+                        <div class="why-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">→</div>
+                                <div class="feature-text">
+                                    <h4>שיתופי פעולה עם התעשייה</h4>
+                                    <p>מעורבות של חברות מובילות בתכנית הלימודים</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">✈</div>
+                                <div class="feature-text">
+                                    <h4>סמינר מקצועי בחו"ל</h4>
+                                    <p>חשיפה בינלאומית וכישורי global mindset</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">★</div>
+                                <div class="feature-text">
+                                    <h4>למידה חוויתית</h4>
+                                    <p>פרויקטים מעשיים בשיתוף עם תעשייה</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">✓</div>
+                                <div class="feature-text">
+                                    <h4>שירות צבאי משמעותי</h4>
+                                    <p>הקצאות בתפקידים בכירים בצה"ל</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">◆</div>
+                                <div class="feature-text">
+                                    <h4>כלים נוספים בחינם</h4>
+                                    <p>קורסי אנגלית, פסיכומטרי, ועוד</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">◉</div>
+                                <div class="feature-text">
+                                    <h4>שיעור השמה גבוה</h4>
+                                    <p>95% מבוגרינו מועסקים בתחום</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="why-image">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80" alt="סטודנטים לומדים">
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROGRAMS -->
+            <section class="programs-section">
+                <div class="programs-header">
+                    <h2>המגמות שלנו</h2>
+                    <p>תוכניות לימוד מיוחדות התואמות את שוק העבודה</p>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card" onclick="showPage('major-tachbura')">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80" alt="">
+                        </div>
+                        <div class="program-content">
+                            <h3>תחבורה מתקדמת</h3>
+                            <p class="program-subtitle">הנדסאי אוטוטק</p>
+                            <p>מערכות ממוחשבות ברכב המודרני. שלוש הסמכויות בהנדסת רכב מתקדמת.</p>
+                            <a href="#" onclick="showPage('major-tachbura'); return false;" class="program-link">למידע נוסף →</a>
+                        </div>
+                    </div>
+                    <div class="program-card" onclick="showPage('major-taasia')">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="">
+                        </div>
+                        <div class="program-content">
+                            <h3>תעשיה וניהול</h3>
+                            <p class="program-subtitle">הנדסאי ניהול הייצור</p>
+                            <p>הנדסאי ניהול מקצועי לקווי ייצור, בקרת איכות וניהול פרויקטים.</p>
+                            <a href="#" onclick="showPage('major-taasia'); return false;" class="program-link">למידע נוסף →</a>
+                        </div>
+                    </div>
+                    <div class="program-card" onclick="showPage('major-machines')">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80" alt="">
+                        </div>
+                        <div class="program-content">
+                            <h3>מגמת מכונות</h3>
+                            <p class="program-subtitle">תחזוקת מערכות הנדסיות</p>
+                            <p>טכנאי מנוסה בתחזוקה מונעת ותקלות של מערכות הנדסיות.</p>
+                            <a href="#" onclick="showPage('major-machines'); return false;" class="program-link">למידע נוסף →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mechina-grid" style="margin-top: 60px;">
+                    <div class="program-card" onclick="showPage('mechina-banim')">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80" alt="">
+                        </div>
+                        <div class="program-content">
+                            <h3>מכינה למנהיגות</h3>
+                            <p class="program-subtitle">בנים</p>
+                            <p>חוויה בנויה של למידה טכנולוגית עם חינוך ערכי ומגורים בקמפוס.</p>
+                            <a href="#" onclick="showPage('mechina-banim'); return false;" class="program-link">למידע נוסף →</a>
+                        </div>
+                    </div>
+                    <div class="program-card" onclick="showPage('mechina-banot')">
+                        <div class="program-image">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="">
+                        </div>
+                        <div class="program-content">
+                            <h3>מכינה למנהיגות</h3>
+                            <p class="program-subtitle">בנות</p>
+                            <p>חוויה בנויה של למידה טכנולוגית עם העצמה נשית ומגורים בקמפוס.</p>
+                            <a href="#" onclick="showPage('mechina-banot'); return false;" class="program-link">למידע נוסף →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALLERY STRIP -->
+            <section class="programs-section">
+                <div class="gallery-strip">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80" alt="סטודנטים">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80" alt="מעבדה">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80" alt="טקס סיום">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="עבודת צוות">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&q=80" alt="ספריה">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&q=80" alt="קמפוס">
+                    </div>
+                </div>
+            </section>
+
+            <!-- TESTIMONIALS -->
+            <section class="testimonials-section">
+                <div class="testimonials-header">
+                    <h2>מה אומרים הבוגרים</h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="quote-mark">"</div>
+                        <p class="testimonial-text">החיבור בין התאוריה לפרקטיקה, השיתוף עם התעשייה — זה מה שהופך את המכללה למיוחדת.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">ת</div>
+                            <div class="author-info">
+                                <h4>תומר יום טוב</h4>
+                                <p>יועץ טכני בכיר</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="quote-mark">"</div>
+                        <p class="testimonial-text">הידע שרכשתי במכללה פתח לי דלתות שלא חלמתי עליהן. הכלים בניהול משרתים אותי כל יום.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" style="background: linear-gradient(135deg, #D97757, #E89181);">ט</div>
+                            <div class="author-info">
+                                <h4>טקה דניאל צדוק</h4>
+                                <p>מנהל מרכז שירות</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="quote-mark">"</div>
+                        <p class="testimonial-text">המכללה נתנה לי את הכלים להצליח. הלימודים המעשיים מבדילים אותנו מכל מקום אחר.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" style="background: linear-gradient(135deg, #61CE70, #80DD8E);">א</div>
+                            <div class="author-info">
+                                <h4>אהרון זמנו</h4>
+                                <p>מהנדס רכב בכיר</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="cta-section">
+                <div class="cta-content">
+                    <h2>הישארו מעודכנים</h2>
+                    <p style="margin-bottom: 20px;">קבלו עדכונים שנתיים על תכניות הלימודים, סדנאות והזמנות למאורעות</p>
+                    <div class="cta-form">
+                        <input type="email" placeholder="כתובת דוא"ל">
+                        <button type="submit">הירשמו</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- MAJOR PAGES -->
+        <section id="page-major-tachbura" class="page-section">
+            <div class="inner-hero major-hero major-hero-tachbura">
+                <div class="inner-hero-content">
+                    <h1>תחבורה מתקדמת</h1>
+                    <p>הנדסאי אוטוטק</p>
+                </div>
+            </div>
+            <div class="major-section">
+                <h2>תחבורה מתקדמת</h2>
+                <p style="font-size: 17px; margin-bottom: 30px;">הנדסאי תחבורה מתקדמת בהתמחות אוטוטק: מערכות ממוחשבות ברכב המודרני, מקצוע מבוקש שבוגריו משתלבים בתפקידים בכירים בתעשיית הרכב.</p>
+
+                <div class="major-two-col">
+                    <div>
+                        <h3>פרטי התוכנית</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">•</span><span class="major-list-text"><strong>משך</strong>: שנה וחצי</span></li>
+                            <li><span class="major-list-icon">•</span><span class="major-list-text"><strong>דיפלומה</strong>: דיפלומת הנדסאי תחבורה מתקדמת — משרד החינוך</span></li>
+                            <li><span class="major-list-icon">•</span><span class="major-list-text"><strong>עבור מי</strong>: בוגרי מגמת מכונות, או בוגרי מגמות עיוניות/טכנולוגיות בתנאי בגרות מלאה</span></li>
+                        </ul>
+
+                        <h3>סמכויות והסמכות</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">הסמכת רכב היברידי 02</span></li>
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">קורס רכב אוטונומי</span></li>
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">אבחון מתקדם</span></li>
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">קורס פסיכומטרי</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>תכנית הלימודים</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">מערכות ממוחשבות ברכב</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">אבחון תקלות מתקדם</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">חשמל ואלקטרוניקה ברכב</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">מנועים ומערכות הנעה</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">מערכות בטיחות</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">היברידי וחשמלי</span></li>
+                        </ul>
+
+                        <h3>קורסים והשתלמויות נוספות</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">קורס שנתי באנגלית</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">סמינר מקצועי בגרמניה</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">השתלמויות אצל יבואני רכב</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">הסמכת רכב היברידי 03</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">תחרויות אבחון ארציות</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">קורס פסיכומטרי</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: rgba(110, 193, 228, 0.08); padding: 30px; border-radius: 12px; margin-top: 50px;">
+                    <p style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">מה אומרים בוגרים של התחבורה</p>
+                    <p style="font-size: 16px; font-style: italic; color: #555;">"החיבור בין התאוריה לפרקטיקה, השיתוף עם התעשייה — זה מה שהופך את המכללה למיוחדת."</p>
+                    <p style="margin-top: 15px; font-weight: 600;">— תומר יום טוב, יועץ טכני בכיר</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="btn-primary" onclick="showPage('register')">הרשמו עכשיו</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-major-taasia" class="page-section">
+            <div class="inner-hero major-hero major-hero-taasia">
+                <div class="inner-hero-content">
+                    <h1>תעשיה וניהול</h1>
+                    <p>הנדסאי ניהול הייצור</p>
+                </div>
+            </div>
+            <div class="major-section">
+                <h2>תעשיה וניהול</h2>
+                <p style="font-size: 17px; margin-bottom: 30px;">מסלול הנדסאי תעשיה וניהול מכשיר מנהלים טכנולוגיים שמובילים קווי ייצור, מנהלים תהליכי איכות ומייעלים מערכות תפעוליות.</p>
+
+                <div class="major-two-col">
+                    <div>
+                        <h3>פרטי התוכנית</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">•</span><span class="major-list-text"><strong>משך</strong>: שנה וחצי</span></li>
+                            <li><span class="major-list-icon">•</span><span class="major-list-text"><strong>דיפלומה</strong>: דיפלומת הנדסאי ניהול הייצור — משרד החינוך</span></li>
+                            <li><span class="major-list-icon">•</span><span class="major-list-text"><strong>עבור מי</strong>: בוגרי מגמת תעשיה וניהול, או בוגרות מגמת מנהל עסקי</span></li>
+                        </ul>
+
+                        <h3>סמכויות והסמכות</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">הנדסאי ניהול הייצור</span></li>
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">בקרת איכות</span></li>
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">ניהול פרויקטים</span></li>
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">6 Sigma בסיסי</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>תכנית הלימודים</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">ניהול הייצור</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">בקרת איכות סטטיסטית</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">תכנון מערכות ייצור</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">ניהול מלאי ולוגיסטיקה</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">כלכלה הנדסית</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">ניהול פרויקטים</span></li>
+                        </ul>
+
+                        <h3>קורסים והשתלמויות נוספות</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">קורס שנתי באנגלית</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">סמינר מקצועי בחו"ל</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">ביקורים במפעלי תעשייה</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">סדנאות מנהיגות</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">קורס פסיכומטרי</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: rgba(217, 119, 87, 0.08); padding: 30px; border-radius: 12px; margin-top: 50px;">
+                    <p style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">מה אומרים בוגרים של התעשיה</p>
+                    <p style="font-size: 16px; font-style: italic; color: #555;">"הידע שרכשתי במכללה פתח לי דלתות שלא חלמתי עליהן. הכלים בניהול משרתים אותי כל יום."</p>
+                    <p style="margin-top: 15px; font-weight: 600;">— טקה דניאל צדוק, מנהל מרכז שירות</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="btn-primary" onclick="showPage('register')">הרשמו עכשיו</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-major-machines" class="page-section">
+            <div class="inner-hero major-hero major-hero-machines">
+                <div class="inner-hero-content">
+                    <h1>מגמת מכונות</h1>
+                    <p>תחזוקת מערכות הנדסיות</p>
+                </div>
+            </div>
+            <div class="major-section">
+                <h2>מגמת מכונות</h2>
+                <p style="font-size: 17px; margin-bottom: 30px;">מסלול טכנאי תחזוקת מערכות הנדסיות מכשיר אנשי מקצוע ששולטים בתחזוקת מערכות הנדסיות מורכבות עם טכנולוגיות חדשניות.</p>
+
+                <div class="major-two-col">
+                    <div>
+                        <h3>פרטי התוכנית</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">•</span><span class="major-list-text"><strong>משך</strong>: שנה וחצי</span></li>
+                            <li><span class="major-list-icon">•</span><span class="major-list-text"><strong>דיפלומה</strong>: דיפלומת טכנאי תחזוקת מערכות — משרד החינוך</span></li>
+                            <li><span class="major-list-icon">•</span><span class="major-list-text"><strong>עבור מי</strong>: בוגרי מגמת מכונות, או בוגרי מגמות עיוניות/טכנולוגיות בתנאי ועדת קבלה</span></li>
+                        </ul>
+
+                        <h3>סמכויות והסמכות</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">טכנאי תחזוקת מערכות</span></li>
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">הסמכת בטיחות</span></li>
+                            <li><span class="major-list-icon">✓</span><span class="major-list-text">תחזוקה מונעת</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>תכנית הלימודים</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">מכניקה הנדסית</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">מערכות הידראוליות ופנאומטיות</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">חשמל תעשייתי</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">תחזוקה מונעת ומתקנת</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">קריאת שרטוטים</span></li>
+                            <li><span class="major-list-icon">→</span><span class="major-list-text">בקרה ואוטומציה</span></li>
+                        </ul>
+
+                        <h3>קורסים והשתלמויות נוספות</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">קורס שנתי באנגלית</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">השתלמויות מקצועיות</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">ביקורים במפעלים</span></li>
+                            <li><span class="major-list-icon">★</span><span class="major-list-text">קורס פסיכומטרי</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: rgba(97, 206, 112, 0.08); padding: 30px; border-radius: 12px; margin-top: 50px;">
+                    <p style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">מה אומרים בוגרים של המכונות</p>
+                    <p style="font-size: 16px; font-style: italic; color: #555;">"המכללה נתנה לי את הכלים להצליח. הלימודים המעשיים מבדילים אותנו מכל מקום אחר."</p>
+                    <p style="margin-top: 15px; font-weight: 600;">— אהרון זמנו, מהנדס רכב בכיר</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="btn-primary" onclick="showPage('register')">הרשמו עכשיו</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MECHINA PAGES -->
+        <section id="page-mechina-banim" class="page-section">
+            <div class="inner-hero" style="background: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80');">
+                <div class="inner-hero-content">
+                    <h1>המכינה למנהיגות ערכית</h1>
+                    <p>בנים</p>
+                </div>
+            </div>
+            <div class="major-section">
+                <h2>המכינה למנהיגות ערכית — בנים</h2>
+                <p style="font-size: 17px; margin-bottom: 30px;">מסלול ייחודי המשלב לימודים טכנולוגיים עם חינוך ערכי, פיתוח מנהיגות ומגורים בקמפוס. החניכים מקבלים מלגה חודשית וכל הזנה כוללת במחיר תוספת של 1,300 ₪ בלבד לשנה.</p>
+
+                <div class="major-two-col">
+                    <div>
+                        <h3>תיאור התוכנית</h3>
+                        <p style="margin-bottom: 20px; color: #555;">מסלול ייחודי המשלב לימודים טכנולוגיים עם חינוך ערכי, פיתוח מנהיגות ומגורים בקמפוס. החניכים מקבלים מלגה חודשית.</p>
+
+                        <h3>לוח היום</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">06:30 השכמה</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">07:00 ארוחת בוקר</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">08:00–15:00 לימודים</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">16:00 פעילות חברתית</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">18:00 ערב</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">19:00 חוגים</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">22:00 סיום</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>עלות ותמיכה</h3>
+                        <p style="margin-bottom: 20px; color: #555;">תוספת של 1,300 ₪ בלבד לשנה — כולל מגורים והזנה מלאה. כל חניך מקבל מלגה חודשית.</p>
+
+                        <h3>מה אומרים בוגרים</h3>
+                        <div class="testimonial-card" style="box-shadow: none; padding: 0;">
+                            <div class="quote-mark" style="font-size: 40px;">״</div>
+                            <p class="testimonial-text">המכינה עשתה לי את החיים. חברים לכל החיים וערכים שמלווים אותי עד היום.</p>
+                            <div class="testimonial-author" style="margin-bottom: 25px;">
+                                <div class="author-avatar">י</div>
+                                <div class="author-info">
+                                    <h4>יוסי כ.</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-card" style="box-shadow: none; padding: 0;">
+                            <div class="quote-mark" style="font-size: 40px;">״</div>
+                            <p class="testimonial-text">הגעתי ביישן, יצאתי מנהיג. הפעילויות והמנטורינג שינו אותי לחלוטין.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #8B5CF6, #A78BFA);">ע</div>
+                                <div class="author-info">
+                                    <h4>עידן מ.</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="btn-primary" onclick="showPage('register')">הרשמו עכשיו</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-mechina-banot" class="page-section">
+            <div class="inner-hero" style="background: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80');">
+                <div class="inner-hero-content">
+                    <h1>המכינה למנהיגות ערכית</h1>
+                    <p>בנות</p>
+                </div>
+            </div>
+            <div class="major-section">
+                <h2>המכינה למנהיגות ערכית — בנות</h2>
+                <p style="font-size: 17px; margin-bottom: 30px;">מסלול ייחודי לבנות המשלב לימודים עם העצמה נשית, מנהיגות ומגורים בקמפוס. סביבה תומכת ומעצימה.</p>
+
+                <div class="major-two-col">
+                    <div>
+                        <h3>תיאור התוכנית</h3>
+                        <p style="margin-bottom: 20px; color: #555;">מסלול ייחודי לבנות המשלב לימודים עם העצמה נשית, מנהיגות ומגורים בקמפוס. סביבה תומכת ומעצימה.</p>
+
+                        <h3>לוח היום</h3>
+                        <ul class="major-list">
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">06:30 השכמה</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">07:00 ארוחת בוקר</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">08:00–15:00 לימודים</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">16:00 ספורט</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">18:00 ערב</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">19:00 סדנאות העצמה</span></li>
+                            <li><span class="major-list-icon">⏰</span><span class="major-list-text">22:00 סיום</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>עלות ותמיכה</h3>
+                        <p style="margin-bottom: 20px; color: #555;">תוספת של 1,300 ₪ בלבד לשנה — כולל מגורים והזנה מלאה. כל חניכה מקבלת מלגה חודשית.</p>
+
+                        <h3>מה אומרים בוגרות</h3>
+                        <div class="testimonial-card" style="box-shadow: none; padding: 0;">
+                            <div class="quote-mark" style="font-size: 40px;">״</div>
+                            <p class="testimonial-text">המכינה נתנה לי ביטחון עצמי שלא חשבתי שאפשרי. הבנות הפכו למשפחה.</p>
+                            <div class="testimonial-author" style="margin-bottom: 25px;">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #EC4899, #F472B6);">ש</div>
+                                <div class="author-info">
+                                    <h4>שירה ל.</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-card" style="box-shadow: none; padding: 0;">
+                            <div class="quote-mark" style="font-size: 40px;">״</div>
+                            <p class="testimonial-text">אחרי המכינה הרגשתי מוכנה לכל דבר. חוויה שמשנה חיים.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #06B6D4, #22D3EE);">נ</div>
+                                <div class="author-info">
+                                    <h4>נועה ד.</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="btn-primary" onclick="showPage('register')">הרשמו עכשיו</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTER PAGE -->
+        <section id="page-register" class="page-section">
+            <div class="inner-hero major-hero">
+                <div class="inner-hero-content">
+                    <h1>הרשמה</h1>
+                    <p>השלם את הטופס שלך וצעד קדימה</p>
+                </div>
+            </div>
+            <div style="background: white; padding: 80px 40px;">
+                <div class="register-form">
+                    <div class="form-success" id="form-success">
+                        <p style="font-size: 18px; font-weight: 700;">תודה על הרישום!</p>
+                        <p style="margin-top: 10px;">נשלח לך אישור דוא"ל. הודעה נוספת בקרוב.</p>
+                    </div>
+                    <form id="registerForm" onsubmit="handleRegisterSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">שם מלא</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">כתובת דוא"ל</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">טלפון</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="education">רקע חינוכי</label>
+                            <select id="education" name="education" required>
+                                <option value="">בחר...</option>
+                                <option value="high-school">תלמיד תיכון</option>
+                                <option value="graduate">בוגר תיכון</option>
+                                <option value="undergrad">סטודנט</option>
+                                <option value="other">אחר</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="major">מגמה מעניינת</label>
+                            <select id="major" name="major" required>
+                                <option value="">בחר...</option>
+                                <option value="tachbura">תחבורה מתקדמת</option>
+                                <option value="taasia">תעשיה וניהול</option>
+                                <option value="machines">מכונות</option>
+                                <option value="mechina-banim">מכינה בנים</option>
+                                <option value="mechina-banot">מכינה בנות</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">הערות וחוקים</label>
+                            <textarea id="message" name="message" placeholder="כתוב לנו קצת עליך..."></textarea>
+                        </div>
+                        <button type="submit" class="form-button">שלח את הטופס</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ PAGE -->
+        <section id="page-faq" class="page-section">
+            <div class="inner-hero major-hero">
+                <div class="inner-hero-content">
+                    <h1>שאלות נפוצות</h1>
+                    <p>מצא תשובות לשאלות התכופות</p>
+                </div>
+            </div>
+            <div style="background: white; padding: 80px 40px;">
+                <div class="faq-container">
+                    <div class="faq-filters">
+                        <button class="faq-filter-btn active" onclick="filterFaq('all', this)">הכל</button>
+                        <button class="faq-filter-btn" onclick="filterFaq('money', this)">כסף</button>
+                        <button class="faq-filter-btn" onclick="filterFaq('army', this)">צבא</button>
+                        <button class="faq-filter-btn" onclick="filterFaq('reg', this)">הרשמה</button>
+                        <button class="faq-filter-btn" onclick="filterFaq('study', this)">לימודים</button>
+                    </div>
+
+                    <div id="faq-items">
+                        <div class="faq-item" data-category="money">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>מה גובה שכר הלימוד?</span>
+                                <span class="faq-toggle">›</span>
+                            </div>
+                            <div class="faq-answer">שכר הלימוד לפי חוזר מנכ"ל משרד החינוך עומד על 7,192 ₪ לשנה. הסכום משתנה בהתאם למדד.</div>
+                        </div>
+
+                        <div class="faq-item" data-category="money">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>יש סיוע בשכר הלימוד?</span>
+                                <span class="faq-toggle">›</span>
+                            </div>
+                            <div class="faq-answer">בהחלט! משרד החינוך, צה"ל ותורמים מעניקים מלגות שיכולות להגיע למימון מלא.</div>
+                        </div>
+
+                        <div class="faq-item" data-category="money">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>מה העלות של מסלול עם מכינה?</span>
+                                <span class="faq-toggle">›</span>
+                            </div>
+                            <div class="faq-answer">תוספת של 1,300 ₪ לשנה בלבד, כולל מגורים והזנה מלאה.</div>
+                        </div>
+
+                        <div class="faq-item" data-category="army">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>לאן מתגייסים לאחר הלימודים?</span>
+                                <span class="faq-toggle">›</span>
+                            </div>
+                            <div class="faq-answer">השיבוץ נעשה לרוב למקצועות טכנולוגיים בצה"ל.</div>
+                        </div>
+
+                        <div class="faq-item" data-category="army">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>מי דוחה את הגיוס?</span>
+                                <span class="faq-toggle">›</span>
+                            </div>
+                            <div class="faq-answer">המכללה דואגת לכך. לאחר הרישום נשלחת בקשה אוטומטית למשרד החינוך ומשם לצה"ל.</div>
+                        </div>
+
+                        <div class="faq-item" data-category="reg">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>האם אפשר לעבור ממגמה אחרת?</span>
+                                <span class="faq-toggle">›</span>
+                            </div>
+                            <div class="faq-answer">כן! כל מגמה מאפשרת כניסה גם לבוגרי מגמות אחרות בתנאים מסוימים.</div>
+                        </div>
+
+                        <div class="faq-item" data-category="reg">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>מה צריך להביא להרשמה?</span>
+                                <span class="faq-toggle">›</span>
+                            </div>
+                            <div class="faq-answer">תעודת זהות, דמי רישום 300 ₪, תמונת פספורט (אופציונלי), ומצב רוח טוב!</div>
+                        </div>
+
+                        <div class="faq-item" data-category="study">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>המכינה חובה?</span>
+                                <span class="faq-toggle">›</span>
+                            </div>
+                            <div class="faq-answer">לא, ניתן ללמוד רק במכללה (אקסטרני) — אבל המכינה מוסיפה חוויה ייחודית.</div>
+                        </div>
+
+                        <div class="faq-item" data-category="study">
+                            <div class="faq-question" onclick="toggleFaq(this)">
+                                <span>מה ההבדל בין המגמות?</span>
+                                <span class="faq-toggle">›</span>
+                            </div>
+                            <div class="faq-answer">תחבורה מתקדמת — רכב מודרני. תעשיה וניהול — ניהול ייצור. מכונות — תחזוקת מערכות.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALUMNI PAGE -->
+        <section id="page-alumni" class="page-section">
+            <div class="inner-hero major-hero">
+                <div class="inner-hero-content">
+                    <h1>בוגרי המכללה</h1>
+                    <p>סיפורי הצלחה מהשטח</p>
+                </div>
+            </div>
+            <div style="background: white; padding: 80px 40px;">
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <div class="testimonials-grid" style="margin-bottom: 80px;">
+                        <div class="testimonial-card">
+                            <div class="quote-mark">"</div>
+                            <p class="testimonial-text">החיבור בין התאוריה לפרקטיקה, השיתוף עם התעשייה — זה מה שהופך את המכללה למיוחדת.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">ת</div>
+                                <div class="author-info">
+                                    <h4>תומר יום טוב</h4>
+                                    <p>יועץ טכני בכיר • תחבורה מתקדמת • 2021</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="quote-mark">"</div>
+                            <p class="testimonial-text">הידע שרכשתי במכללה פתח לי דלתות שלא חלמתי עליהן. הכלים בניהול משרתים אותי כל יום.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #D97757, #E89181);">ט</div>
+                                <div class="author-info">
+                                    <h4>טקה דניאל צדוק</h4>
+                                    <p>מנהל מרכז שירות • תעשיה וניהול • 2020</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="quote-mark">"</div>
+                            <p class="testimonial-text">המכללה נתנה לי את הכלים להצליח. הלימודים המעשיים מבדילים אותנו מכל מקום אחר.</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #61CE70, #80DD8E);">א</div>
+                                <div class="author-info">
+                                    <h4>אהרון זמנו</h4>
+                                    <p>מהנדס רכב בכיר • תחבורה מתקדמת • 2019</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--light-bg); padding: 40px; border-radius: 12px; margin-bottom: 60px;">
+                        <h3 style="font-size: 28px; font-weight: 900; margin-bottom: 30px; color: var(--heading-color); text-align: center;">בוגרים נוספים</h3>
+                        <div class="testimonials-grid">
+                            <div class="testimonial-card">
+                                <div class="quote-mark">"</div>
+                                <p class="testimonial-text">כבוגרת מגמת ניהול, אני מנהלת היום קו ייצור שלם. הכל התחיל במכללה.</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar" style="background: linear-gradient(135deg, #EC4899, #F472B6);">ש</div>
+                                    <div class="author-info">
+                                        <h4>שירה לוי</h4>
+                                        <p>מנהלת תפעול • תעשיה וניהול • 2022</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <div class="quote-mark">"</div>
+                                <p class="testimonial-text">היום אני אחראי על תחזוקת מערכות במפעל גדול. הבסיס שקיבלתי הוא הכל.</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar" style="background: linear-gradient(135deg, #8B5CF6, #A78BFA);">י</div>
+                                    <div class="author-info">
+                                        <h4>יוסי כהן</h4>
+                                        <p>טכנאי מערכות בכיר • מכונות • 2020</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <div class="quote-mark">"</div>
+                                <p class="testimonial-text">הגעתי כבחורה שלא ידעה כלום על רכב. היום אני מאבחנת מערכות מתקדמות.</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar" style="background: linear-gradient(135deg, #06B6D4, #22D3EE);">נ</div>
+                                    <div class="author-info">
+                                        <h4>נועה דוד</h4>
+                                        <p>מאבחנת רכב • תחבורה מתקדמת • 2023</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="page-about" class="page-section">
+            <div class="inner-hero major-hero">
+                <div class="inner-hero-content">
+                    <h1>אודות המכללה</h1>
+                    <p>30+ שנות מצוינות בחינוך הנדסי</p>
+                </div>
+            </div>
+            <div class="major-section">
+                <h2>המכללה הטכנולוגית אמי"ת פתח תקווה</h2>
+                <p style="font-size: 17px; margin-bottom: 25px;">המכללה הטכנולוגית אמי"ת בפתח תקווה היא מוסד חינוך המתמחה בהנדסה וטכנולוגיה. במשך יותר מ-30 שנה, אנחנו מכשירים מנהלים טכנולוגיים שמשנים את תעשיית הרכב, הייצור וההנדסה בישראל.</p>
+
+                <h3 style="margin-top: 40px;">החזון שלנו</h3>
+                <p style="margin-bottom: 25px;">המשך את החזון של המכללה לשלוח טכנולוגים מנהיגים המגדלים את מדינת ישראל. אנחנו מאמינים שחינוך טכנולוגי איכותי, בשילוב עם ערכים ומנהיגות, הוא המפתח להתפתחות אישית וחברתית.</p>
+
+                <h3>הגישה שלנו</h3>
+                <p style="margin-bottom: 25px;">לימודים חוויתיים המשלבים תאוריה עם פרקטיקה, בעבודה צמודה עם תעשייה הנדסית מובילה. כל בוגר משלנו יוצא עם סמכויות מובילות, מעשיות וערכיות. אנחנו מאמינים שלומדים הטובים ביותר לומדים על ידי עשייה.</p>
+
+                <h3>השיתופים שלנו</h3>
+                <p style="margin-bottom: 25px;">שיתוף פעולה הדוק עם חברות הנדסה מובילות בישראל ובעולם כולל יצרני רכב, מפעלי ייצור וחברות טכנולוגיה מתקדמות. זה מאפשר לנו לעדכן את תכנית הלימודים בעקבות טרנדים בשוק ולהבטיח שהבוגרים שלנו עונים לדרישות בשוק העבודה.</p>
+
+                <div style="background: var(--light-bg); padding: 40px; border-radius: 12px; margin-top: 40px;">
+                    <h3>מה מבדיל אותנו</h3>
+                    <ul style="padding-right: 20px;">
+                        <li style="margin-bottom: 15px;"><strong>שיתופי פעולה עם התעשייה:</strong> מעורבות של חברות מובילות בתכנית הלימודים</li>
+                        <li style="margin-bottom: 15px;"><strong>סמינר מקצועי בחו"ל:</strong> חשיפה בינלאומית וכישורי global mindset</li>
+                        <li style="margin-bottom: 15px;"><strong>למידה חוויתית:</strong> פרויקטים מעשיים בשיתוף עם תעשייה</li>
+                        <li style="margin-bottom: 15px;"><strong>שירות צבאי משמעותי:</strong> הקצאות בתפקידים בכירים בצה"ל</li>
+                        <li style="margin-bottom: 15px;"><strong>כלים נוספים בחינם:</strong> קורסי אנגלית, פסיכומטרי, ועוד</li>
+                        <li><strong>שיעור השמה גבוה:</strong> 95% מבוגרינו מועסקים בתחום</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="page-contact" class="page-section">
+            <div class="inner-hero major-hero">
+                <div class="inner-hero-content">
+                    <h1>צור קשר</h1>
+                    <p>אנחנו כאן לשמוע ממך</p>
+                </div>
+            </div>
+            <div style="background: white; padding: 80px 40px;">
+                <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;">
+                    <div class="register-form">
+                        <h3 style="margin-bottom: 25px;">שלח הודעה</h3>
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label for="contact-name">שם</label>
+                                <input type="text" id="contact-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">דוא"ל</label>
+                                <input type="email" id="contact-email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">נושא</label>
+                                <input type="text" id="contact-subject" name="subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">הודעה</label>
+                                <textarea id="contact-message" name="message" required></textarea>
+                            </div>
+                            <button type="submit" class="form-button">שלח הודעה</button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <h3 style="margin-bottom: 25px; font-size: 20px;">פרטי קשר</h3>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-weight: 700; margin-bottom: 8px;">כתובת</h4>
+                            <p style="color: #666;">בר אילן 27, פתח תקווה 49720</p>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-weight: 700; margin-bottom: 8px;">טלפון</h4>
+                            <p style="color: #666; direction: ltr;"><a href="tel:0393450008" style="text-decoration: none; color: var(--amit-blue);">03-9345008</a></p>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-weight: 700; margin-bottom: 8px;">פקס</h4>
+                            <p style="color: #666; direction: ltr;">03-9302104</p>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-weight: 700; margin-bottom: 8px;">WhatsApp</h4>
+                            <p style="color: #666; direction: ltr;"><a href="https://wa.me/972504845559" style="text-decoration: none; color: var(--amit-blue);">050-4845559</a></p>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-weight: 700; margin-bottom: 8px;">דוא"ל</h4>
+                            <p style="color: #666;"><a href="mailto:LirazLugassy@amit.org.il" style="text-decoration: none; color: var(--amit-blue);">LirazLugassy@amit.org.il</a></p>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-weight: 700; margin-bottom: 8px;">שעות פתיחה</h4>
+                            <p style="color: #666;">א—ה, 08:00—16:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAMPUS PAGE -->
+        <section id="page-campus" class="page-section">
+            <div class="inner-hero major-hero">
+                <div class="inner-hero-content">
+                    <h1>גלו את הקמפוס</h1>
+                    <p>הסביבה של המכללה</p>
+                </div>
+            </div>
+            <div style="background: white; padding: 80px 40px;">
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <h2 style="font-size: 36px; font-weight: 900; color: var(--heading-color); margin-bottom: 30px; text-align: center;">הקמפוס שלנו</h2>
+                    <p style="font-size: 16px; line-height: 1.8; color: #555; margin-bottom: 50px; text-align: center;">הקמפוס של אמי"ת פתח תקווה מציע סביבה מודרנית, בטוחה וקולחת הן ללימודים והן לחיים קהילתיים עשירים.</p>
+
+                    <div class="facilities-grid">
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80" alt="">
+                            <div class="facility-overlay">מעבדת תחבורה</div>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="">
+                            <div class="facility-overlay">מעבדת תעשייה</div>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80" alt="">
+                            <div class="facility-overlay">מעבדת מכונות</div>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80" alt="">
+                            <div class="facility-overlay">חדרי לימוד</div>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=600&q=80" alt="">
+                            <div class="facility-overlay">חצרות הקמפוס</div>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=600&q=80" alt="">
+                            <div class="facility-overlay">חדר כושר</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo" style="display:flex;align-items:center;gap:10px;margin-bottom:15px;">
+                    <div style="width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,#6EC1E4,#61CE70);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px;">א</div>
+                    <div>
+                        <div style="font-weight:700;font-size:14px;color:#fff;line-height:1.2;">המכללה הטכנולוגית</div>
+                        <div style="font-size:11px;color:#6EC1E4;">אמי"ת פתח תקווה</div>
+                    </div>
+                </div>
+                <p>המכללה הטכנולוגית אמי"ת פתח תקווה מכשירה את דור המנהיגים הבא בתחום הנדסה וטכנולוגיה.</p>
+            </div>
+            <div class="footer-col">
+                <h4>ניווט מהיר</h4>
+                <a href="#" onclick="showPage('home'); return false;">בית</a>
+                <a href="#" onclick="showPage('major-tachbura'); return false;">תחבורה</a>
+                <a href="#" onclick="showPage('major-taasia'); return false;">תעשיה</a>
+                <a href="#" onclick="showPage('major-machines'); return false;">מכונות</a>
+                <a href="#" onclick="showPage('faq'); return false;">שאלות נפוצות</a>
+            </div>
+            <div class="footer-col">
+                <h4>אודות</h4>
+                <a href="#" onclick="showPage('about'); return false;">על המכללה</a>
+                <a href="#" onclick="showPage('alumni'); return false;">בוגרים</a>
+                <a href="#" onclick="showPage('campus'); return false;">הקמפוס</a>
+                <a href="#" onclick="showPage('contact'); return false;">צור קשר</a>
+            </div>
+            <div class="footer-col">
+                <h4>צור קשר</h4>
+                <p>בר אילן 27, פתח תקווה 49720</p>
+                <a href="tel:0393450008">03-9345008</a>
+                <a href="https://wa.me/972504845559">050-4845559</a>
+                <a href="mailto:LirazLugassy@amit.org.il">LirazLugassy@amit.org.il</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 המכללה הטכנולוגית אמי"ת פתח תקווה. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== PAGE NAVIGATION ==========
+        function showPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // ========== NAVBAR SCROLL EFFECT ==========
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ========== COUNTER ANIMATION ==========
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    let current = 0;
+
+                    const increment = Math.ceil(target / 50);
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = current;
+                        }
+                    }, 30);
+
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // ========== FAQ TOGGLE ==========
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('open');
+        }
+
+        // ========== FAQ FILTER ==========
+        function filterFaq(category, button) {
+            const allButtons = document.querySelectorAll('.faq-filter-btn');
+            allButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // ========== FORMS ==========
+        function handleRegisterSubmit(event) {
+            event.preventDefault();
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('form-success').classList.add('show');
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            alert('תודה על הפנייה! נחזור אליך בקרוב.');
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</body>
+</html>
