@@ -432,6 +432,33 @@ html.a11y-still .rv{opacity:1;transform:none}
 .doc ul{padding-inline-start:1.2em;margin:0 0 1em}
 .doc li{margin-bottom:6px}
 
+/* real-photo gallery + lightbox */
+.lgal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;grid-auto-flow:dense;gap:10px}
+.gi{position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--soft);font-family:inherit}
+.gi.w2{grid-column:span 2}.gi.h2{grid-row:span 2}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gi:hover img{transform:scale(1.04)}
+.gi span{position:absolute;inset-inline:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgb(0 0 0/.7));color:#fff;font-weight:600;font-size:.9rem;text-align:start;line-height:1.3}
+.lb{position:fixed;inset:0;z-index:90;background:rgb(5 12 22/.92);display:grid;place-items:center;padding:20px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1100px,100%);display:grid;gap:10px;justify-items:center}
+.lb img{max-width:100%;max-height:78vh;border-radius:10px;object-fit:contain}
+.lb figcaption{color:#fff;font-weight:600;text-align:center}
+.lb button{position:absolute;background:rgb(255 255 255/.12);color:#fff;border:1px solid rgb(255 255 255/.25);border-radius:50%;width:48px;height:48px;font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.lb button:hover{background:rgb(255 255 255/.22)}
+.lb .lbx{top:16px;inset-inline-end:16px}
+.lb .lbp{inset-inline-start:16px;top:50%;transform:translateY(-50%)}
+.lb .lbn{inset-inline-end:16px;top:50%;transform:translateY(-50%)}
+.news .thumb{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;margin-bottom:14px;background:var(--soft)}
+.news .thumb img,.news .thumb video{width:100%;height:100%;object-fit:cover}
+.news article{border-top:0;padding-top:0}
+.pcard .ph{aspect-ratio:16/10;position:relative;overflow:hidden;background:#000}
+.pcard .ph img,.pcard .ph video{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:rgb(0 0 0/.6);color:#fff;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:8px}
+.nitem .media{aspect-ratio:16/10;border-radius:var(--r)}
+.nitem .media video{width:100%;height:100%;object-fit:cover}
+.nitem .media.tall{aspect-ratio:4/5;max-width:300px}
+
 /* footer */
 footer{background:var(--navy);color:var(--on-navy-2);padding-block:56px 30px;font-size:.96rem}
 footer .cols4{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -479,6 +506,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
  .learn{grid-template-columns:1fr 1fr}
  .phero .media{max-height:300px;aspect-ratio:16/9}
  .nitem{grid-template-columns:1fr;gap:18px}
+ .lgal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
  .nitem .bp{max-width:520px}
  .explore{grid-template-columns:1fr}
  .explore>.bp{position:static}
@@ -585,15 +613,15 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
   <div class="wrap">
    <div class="head"><span class="kicker">המגמות</span><h2>שלוש מגמות. מקצוע אחד ביד.</h2><p>כל המגמות נמשכות שנה וחצי, משלבות מעבדות, הסמכות ופרויקט, ונגמרות בתעודה של משרד החינוך.</p></div>
    <div class="grid3 tracks">
-    <a class="tcard" href="#tachbura"><div class="ph"><img src="img/car-check.webp" alt="טכנאי בודק מנוע של רכב" loading="lazy"><span class="tag">הנדסאי/ת אוטוטק</span></div>
+    <a class="tcard" href="#tachbura"><div class="ph"><img src="img/real/lab-test.webp" alt="סטודנטים במעבדת הרכב של המכללה" loading="lazy"><span class="tag">הנדסאי/ת אוטוטק</span></div>
      <div class="bd"><h3>תחבורה מתקדמת</h3><p>רכב חשמלי, היברידי ואבחון ממוחשב. לומדים את הרכב של היום, ושל מחר.</p>
       <ul class="ticks"><li><svg class="ic"><use href="#i-check"/></svg>אבחון תקלות במחשב, על רכבים אמיתיים</li><li><svg class="ic"><use href="#i-check"/></svg>הסמכת רכב היברידי</li><li><svg class="ic"><use href="#i-check"/></svg>סמינר מקצועי בגרמניה</li></ul>
       <span class="more">לכל הפרטים <svg class="ic"><use href="#i-arrow"/></svg></span></div></a>
-    <a class="tcard" href="#taasia"><div class="ph"><img src="img/line2.webp" alt="נמל מכולות עם עגורנים" loading="lazy"><span class="tag">הנדסאי/ת ניהול הייצור</span></div>
+    <a class="tcard" href="#taasia"><div class="ph"><img src="img/line2.webp" alt="נמל מכולות עם עגורנים" loading="lazy" data-verify="תמונה להמחשה"><span class="tag">הנדסאי/ת ניהול הייצור</span></div>
      <div class="bd"><h3>תעשייה וניהול</h3><p>איך מפעל עובד, איך שומרים על איכות ואיך מנהלים אנשים ותהליכים.</p>
       <ul class="ticks"><li><svg class="ic"><use href="#i-check"/></svg>בקרת איכות ו-Six Sigma בסיסי</li><li><svg class="ic"><use href="#i-check"/></svg>ביקורים במפעלים</li><li><svg class="ic"><use href="#i-check"/></svg>סדנאות מנהיגות</li></ul>
       <span class="more">לכל הפרטים <svg class="ic"><use href="#i-arrow"/></svg></span></div></a>
-    <a class="tcard" href="#mechanics"><div class="ph"><img src="img/lab.webp" alt="סטודנט משרטט שרטוט הנדסי על שולחן" loading="lazy"><span class="tag">טכנאי/ת תחזוקת מערכות</span></div>
+    <a class="tcard" href="#mechanics"><div class="ph"><img src="img/real/robot-sim.webp" alt="סטודנטים מתכננים רובוט בסימולציה" loading="lazy" style="object-position:50% 55%"><span class="tag">טכנאי/ת תחזוקת מערכות</span></div>
      <div class="bd"><h3>מכונות</h3><p>הידראוליקה, פנאומטיקה, חשמל ובקרה. הידיים שמחזיקות מפעלים ובתי חולים בתנועה.</p>
       <ul class="ticks"><li><svg class="ic"><use href="#i-check"/></svg>שרטוט ותכנון ב-SolidWorks</li><li><svg class="ic"><use href="#i-check"/></svg>פרויקט רובוטיקה אמיתי</li><li><svg class="ic"><use href="#i-check"/></svg>הסמכת בטיחות ותחזוקה מונעת</li></ul>
       <span class="more">לכל הפרטים <svg class="ic"><use href="#i-arrow"/></svg></span></div></a>
@@ -602,6 +630,13 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
   </div>
  </section>
 
+
+ <section class="sec">
+  <div class="wrap">
+   <div class="head"><span class="kicker">רגעים מהשנה</span><h2>ככה זה נראה אצלנו</h2><p>לימודים, פרויקטים, טיולים וחברים. צילומים אמיתיים מהמכללה, בלי תמונות מאגר.</p></div>
+   <div class="lgal"><button class="gi w2" data-src="img/real/ceremony.webp" data-cap="טקס חלוקת תעודות, סמסטר א׳"><img src="img/real/ceremony.webp" alt="טקס חלוקת תעודות, סמסטר א׳" loading="lazy"><span>טקס חלוקת תעודות, סמסטר א׳</span></button><button class="gi w2" data-src="img/real/makeathon-visitors.webp" data-cap="מייקאתון: מציגים את הפרויקטים לקהל"><img src="img/real/makeathon-visitors.webp" alt="מייקאתון: מציגים את הפרויקטים לקהל" loading="lazy"><span>מייקאתון: מציגים את הפרויקטים לקהל</span></button><button class="gi h2" data-src="img/real/trophy.webp" data-cap="רגע של ניצחון"><img src="img/real/trophy.webp" alt="רגע של ניצחון" loading="lazy"><span>רגע של ניצחון</span></button><button class="gi w2" data-src="img/real/hackathon-tau.webp" data-cap="האקתון באוניברסיטת תל אביב"><img src="img/real/hackathon-tau.webp" alt="האקתון באוניברסיטת תל אביב" loading="lazy"><span>האקתון באוניברסיטת תל אביב</span></button><button class="gi h2" data-src="img/real/lab-test.webp" data-cap="במעבדת הרכב"><img src="img/real/lab-test.webp" alt="במעבדת הרכב" loading="lazy"><span>במעבדת הרכב</span></button><button class="gi " data-src="img/real/mechina-sea.webp" data-cap="מכינת בראשית: יום בים"><img src="img/real/mechina-sea.webp" alt="מכינת בראשית: יום בים" loading="lazy"><span>מכינת בראשית: יום בים</span></button><button class="gi " data-src="img/real/volleyball.webp" data-cap="כדורעף בהפסקה"><img src="img/real/volleyball.webp" alt="כדורעף בהפסקה" loading="lazy"><span>כדורעף בהפסקה</span></button><button class="gi " data-src="img/real/gym.webp" data-cap="בחדר הכושר"><img src="img/real/gym.webp" alt="בחדר הכושר" loading="lazy"><span>בחדר הכושר</span></button><button class="gi " data-src="img/real/makeathon-target.webp" data-cap="בודקים את לוח המטרות"><img src="img/real/makeathon-target.webp" alt="בודקים את לוח המטרות" loading="lazy"><span>בודקים את לוח המטרות</span></button><button class="gi w2" data-src="img/real/mechina-bridge.webp" data-cap="בטיול המכינה"><img src="img/real/mechina-bridge.webp" alt="בטיול המכינה" loading="lazy"><span>בטיול המכינה</span></button></div>
+  </div>
+ </section>
  <section class="sec soft">
   <div class="wrap">
    <div class="head"><span class="kicker">למה י״ג-י״ד</span><h2>שנה וחצי שמשנות את כל הדרך</h2></div>
@@ -695,10 +730,10 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
  <section class="sec">
   <div class="wrap">
    <div class="head" style="display:flex;justify-content:space-between;align-items:end;max-width:none;gap:20px;flex-wrap:wrap"><div><span class="kicker">קורה במכללה</span><h2 style="margin:0">חדשות ופרויקטים</h2></div><a href="#news" style="font-weight:700">לכל החדשות</a></div>
-   <div class="news" data-verify="ידיעות לדוגמה – יוחלפו בידיעות אמיתיות">
-    <article><time>דצמבר 2026</time><h3>בונים רובוט לחווה של המכללה</h3><p>רובוט נשיאה 4x4 שיחליף עבודה ידנית בערוגות הבטטות, העגבניות והחצילים. השלב הנוכחי: סימולציה של ההנעה לפני הבנייה.</p></article>
-    <article><time>נובמבר 2026</time><h3>המתנה של יום הפתוח: גלגלי שיניים שמסתובבים</h3><p>מחזיק מפתחות פלנטרי שמודפס בתלת-ממד בהדפסה אחת, בלי הרכבה. כל מי שמגיע ליום הפתוח מקבל אחד.</p></article>
-    <article><time>בקרוב</time><h3>אוטובוס שהופך לפינת שיחה</h3><p>אוטובוס שירד מהכביש יקבל חיים חדשים בחצר המכללה, כמקום נעים לשיחות עם הסטודנטים.</p></article>
+   <div class="news" data-verify="פרטים ותאריכים לאישור">
+    <article><a class="thumb" href="#news"><img src="img/real/ceremony.webp" alt="סטודנטים עם תעודות ומדליות בטקס סוף סמסטר" loading="lazy"></a><time>סמסטר א׳</time><h3>טקס חלוקת תעודות</h3><p>כל הסטודנטים התכנסו במעבדה הגדולה לסיום הסמסטר. המצטיינים קיבלו מדליות וגביעים.</p></article>
+    <article><a class="thumb" href="#news"><img src="img/real/makeathon-visitors.webp" alt="מבקרים מנסים משחק אינטראקטיבי שבנו הסטודנטים" loading="lazy"></a><time>מייקאתון אמי״ת</time><h3>בנו משחקים, והקהל שיחק</h3><p>הסטודנטים בנו משחקים אינטראקטיביים עם חיישנים ותאורה, והציגו אותם לקהל ולמשפחות.</p></article>
+    <article><a class="thumb" href="#news"><video src="img/real/hackathon.mp4" poster="img/real/hackathon-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="צוות עובד בהאקתון"></video></a><time>אוניברסיטת תל אביב</time><h3>האקתון: פתרון ללוחמים בשטח</h3><p>צוות עבד שעות על אב-טיפוס לבעיה אמיתית של לוחמים, מהרעיון ועד ההצגה מול השופטים.</p></article>
    </div>
   </div>
  </section>
@@ -746,7 +781,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
   <div><div class="crumb"><a href="#">ראשי</a> / המגמות / תחבורה מתקדמת</div><h1>תחבורה מתקדמת</h1><div class="sub">הנדסאי/ת אוטוטק · רכב חשמלי, היברידי ומערכות ממוחשבות</div>
    <p class="lead">הרכב של היום הוא מחשב על גלגלים. במגמה לומדים לאבחן ולתקן את המערכות שמניעות אותו, ממנוע הבעירה ועד הסוללה של רכב חשמלי.</p>
    <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn lime" href="#openday">הרשמה ליום פתוח</a><a class="btn line" style="color:#fff" href="https://wa.me/972504845559?text=%D7%94%D7%99%D7%99%21%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%92%D7%9E%D7%AA%20%D7%AA%D7%97%D7%91%D7%95%D7%A8%D7%94%20%D7%9E%D7%AA%D7%A7%D7%93%D7%9E%D7%AA" target="_blank" rel="noopener"><svg class='ic'><use href='#i-wa'/></svg>שאלה לרכז/ת המגמה</a></div></div>
-  <div class="media"><img src="img/car-check.webp" alt="טכנאי בודק מנוע של רכב"></div>
+  <div class="media"><img src="img/real/lab-test.webp" alt="סטודנטים במעבדת הרכב של המכללה"></div>
  </div></div>
  <div class="wrap"><div class="keyfacts"><div><small>משך</small><b>שנה וחצי</b></div><div><small>תעודה</small><b>דיפלומת הנדסאי תחבורה מתקדמת, משרד החינוך</b></div><div><small>למי</small><b>בוגרי מגמת מכונות, או בוגרי מגמות עיוניות וטכנולוגיות עם בגרות מלאה</b></div></div></div>
  <section class="sec"><div class="wrap">
@@ -777,7 +812,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
  <section class="sec"><div class="wrap grid2" style="align-items:start">
   <div><h2>יום במגמה</h2><ol class="day" data-verify="יום לדוגמה – לעדכן לפי המערכת"><li><time>08:00</time><p>שיעור: מערכות חשמל ברכב</p></li><li><time>10:00</time><p>מעבדת אבחון: מחברים מחשב אבחון לרכב ומפענחים קוד תקלה</p></li><li><time>12:30</time><p>הפסקת צהריים</p></li><li><time>13:15</time><p>מעבדת רכב היברידי: עבודה בטוחה במתח גבוה</p></li><li><time>15:00</time><p>סיום</p></li></ol>
    <p class="note" style="margin-top:4px"><a href="#atuda">ומה עם הצבא? כך עובדים העתודה והשיבוץ</a></p></div>
-  <div class="gal" style="grid-template-columns:1fr 1fr"><div class='media'><img src='img/engine.webp' alt='' loading='lazy'></div><div class='media'><img src='img/tools.webp' alt='' loading='lazy'></div><div class='media'><img src='img/team.webp' alt='' loading='lazy'></div></div>
+  <div class="gal" style="grid-template-columns:1fr 1fr"><div class='media'><img src='img/real/lab-lecture.webp' alt='' loading='lazy'></div><div class='media'><img src='img/engine.webp' alt='' loading='lazy'></div><div class='media'><img src='img/real/study.webp' alt='' loading='lazy'></div></div>
  </div></section>
  <section class="sec navy"><div class="wrap"><div class="quote"><blockquote data-verify="ציטוט מהאתר הקיים – לאשר עם הבוגר">החיבור בין התאוריה לפרקטיקה, השיתוף עם התעשייה, זה מה שהופך את המכללה למיוחדת.</blockquote><cite>תומר יום טוב · יועץ טכני בכיר · בוגר 2021</cite></div></div></section>
  <div class="wrap" style="padding-block:60px 70px"><div class="ctaband"><div><h2>רוצים לשמוע עוד על מגמת תחבורה מתקדמת?</h2><p>בואו ליום הפתוח, או כתבו לנו בוואטסאפ.</p></div>
@@ -788,7 +823,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
   <div><div class="crumb"><a href="#">ראשי</a> / המגמות / תעשייה וניהול</div><h1>תעשייה וניהול</h1><div class="sub">הנדסאי/ת ניהול הייצור · תכנון, איכות ולוגיסטיקה</div>
    <p class="lead">כל מוצר שאתם קונים עבר פס ייצור, בקרת איכות ומחסן. כאן לומדים לנהל את התהליך הזה: לתכנן, למדוד ולשפר. ומתחילים בדרך לתפקידי ניהול בתעשייה.</p>
    <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn lime" href="#openday">הרשמה ליום פתוח</a><a class="btn line" style="color:#fff" href="https://wa.me/972504845559?text=%D7%94%D7%99%D7%99%21%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%92%D7%9E%D7%AA%20%D7%AA%D7%A2%D7%A9%D7%99%D7%99%D7%94%20%D7%95%D7%A0%D7%99%D7%94%D7%95%D7%9C" target="_blank" rel="noopener"><svg class='ic'><use href='#i-wa'/></svg>שאלה לרכז/ת המגמה</a></div></div>
-  <div class="media"><img src="img/line2.webp" alt="נמל מכולות עם עגורנים"></div>
+  <div class="media" data-verify="תמונה להמחשה – להחליף בצילום מהמגמה"><img src="img/line2.webp" alt="נמל מכולות עם עגורנים"></div>
  </div></div>
  <div class="wrap"><div class="keyfacts"><div><small>משך</small><b>שנה וחצי</b></div><div><small>תעודה</small><b>דיפלומת הנדסאי ניהול הייצור, משרד החינוך</b></div><div><small>למי</small><b>בוגרי מגמת תעשייה וניהול, או בוגרות מגמת מנהל עסקי</b></div></div></div>
  <section class="sec"><div class="wrap">
@@ -817,7 +852,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
  <section class="sec"><div class="wrap grid2" style="align-items:start">
   <div><h2>יום במגמה</h2><ol class="day" data-verify="יום לדוגמה – לעדכן לפי המערכת"><li><time>08:00</time><p>שיעור: בקרת איכות סטטיסטית</p></li><li><time>10:00</time><p>סדנה: מתכננים קו ייצור על הנייר ומוצאים את צוואר הבקבוק</p></li><li><time>12:30</time><p>הפסקת צהריים</p></li><li><time>13:15</time><p>ניהול פרויקטים: עבודה בצוות על פרויקט הגמר</p></li><li><time>15:00</time><p>סיום</p></li></ol>
    <p class="note" style="margin-top:4px"><a href="#atuda">ומה עם הצבא? כך עובדים העתודה והשיבוץ</a></p></div>
-  <div class="gal" style="grid-template-columns:1fr 1fr"><div class='media'><img src='img/quality.webp' alt='' loading='lazy'></div><div class='media'><img src='img/line2.webp' alt='' loading='lazy'></div><div class='media'><img src='img/team.webp' alt='' loading='lazy'></div></div>
+  <div class="gal" style="grid-template-columns:1fr 1fr"><div class='media'><img src='img/real/hall.webp' alt='' loading='lazy'></div><div class='media'><img src='img/quality.webp' alt='' loading='lazy'></div><div class='media'><img src='img/line2.webp' alt='' loading='lazy'></div></div>
  </div></section>
  <section class="sec navy"><div class="wrap"><div class="quote"><blockquote data-verify="ציטוט מהאתר הקיים – לאשר עם הבוגר">הידע שרכשתי במכללה פתח לי דלתות שלא חלמתי עליהן. הכלים בניהול משרתים אותי כל יום.</blockquote><cite>טקה דניאל צדוק · מנהל מרכז שירות · בוגר 2020</cite></div></div></section>
  <div class="wrap" style="padding-block:60px 70px"><div class="ctaband"><div><h2>רוצים לשמוע עוד על מגמת תעשייה וניהול?</h2><p>בואו ליום הפתוח, או כתבו לנו בוואטסאפ.</p></div>
@@ -828,7 +863,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
   <div><div class="crumb"><a href="#">ראשי</a> / המגמות / מכונות</div><h1>מכונות</h1><div class="sub">טכנאי/ת תחזוקת מערכות הנדסיות · הידראוליקה, חשמל ובקרה</div>
    <p class="lead">מכונות, משאבות, מערכות הידראוליות ובקרה: כל מפעל, בית חולים ושדה תעופה תלויים באנשים שיודעים לשמור עליהם עובדים. כאן לומדים את זה בידיים.</p>
    <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn lime" href="#openday">הרשמה ליום פתוח</a><a class="btn line" style="color:#fff" href="https://wa.me/972504845559?text=%D7%94%D7%99%D7%99%21%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%92%D7%9E%D7%AA%20%D7%9E%D7%9B%D7%95%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener"><svg class='ic'><use href='#i-wa'/></svg>שאלה לרכז/ת המגמה</a></div></div>
-  <div class="media"><img src="img/lab.webp" alt="סטודנט משרטט שרטוט הנדסי על שולחן"></div>
+  <div class="media"><img src="img/real/robot-sim.webp" alt="סטודנטים מתכננים את רובוט החווה בסימולציה תלת-ממדית"></div>
  </div></div>
  <div class="wrap"><div class="keyfacts"><div><small>משך</small><b>שנה וחצי</b></div><div><small>תעודה</small><b>דיפלומת טכנאי תחזוקת מערכות, משרד החינוך</b></div><div><small>למי</small><b>בוגרי מגמת מכונות, או בוגרי מגמות עיוניות וטכנולוגיות בתנאי ועדת קבלה</b></div></div></div>
  <section class="sec"><div class="wrap">
@@ -855,7 +890,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
  <section class="sec"><div class="wrap grid2" style="align-items:start">
   <div><h2>יום במגמה</h2><ol class="day" data-verify="יום לדוגמה – לעדכן לפי המערכת"><li><time>08:00</time><p>שיעור: מערכות הידראוליות</p></li><li><time>10:00</time><p>מעבדה: מפרקים משאבה, מוצאים את התקלה ומרכיבים מחדש</p></li><li><time>12:30</time><p>הפסקת צהריים</p></li><li><time>13:15</time><p>SolidWorks: מתכננים חלק לרובוט של החווה</p></li><li><time>15:00</time><p>סיום</p></li></ol>
    <p class="note" style="margin-top:4px"><a href="#atuda">ומה עם הצבא? כך עובדים העתודה והשיבוץ</a></p></div>
-  <div class="gal" style="grid-template-columns:1fr 1fr"><div class='media'><img src='img/maint.webp' alt='' loading='lazy'></div><div class='media'><img src='img/tools.webp' alt='' loading='lazy'></div><div class='media'><img src='img/lab.webp' alt='' loading='lazy'></div></div>
+  <div class="gal" style="grid-template-columns:1fr 1fr"><div class='media'><img src='img/real/study.webp' alt='' loading='lazy'></div><div class='media'><img src='img/real/robot-render.webp' alt='' loading='lazy'></div><div class='media'><img src='img/tools.webp' alt='' loading='lazy'></div></div>
  </div></section>
  <section class="sec navy"><div class="wrap"><div class="quote"><blockquote data-verify="ציטוט מהאתר הקיים – לאשר עם הבוגר">המכללה נתנה לי את הכלים להצליח. הלימודים המעשיים מבדילים אותנו מכל מקום אחר.</blockquote><cite>אהרון זמנו · בוגר 2019</cite></div></div></section>
  <div class="wrap" style="padding-block:60px 70px"><div class="ctaband"><div><h2>רוצים לשמוע עוד על מגמת מכונות?</h2><p>בואו ליום הפתוח, או כתבו לנו בוואטסאפ.</p></div>
@@ -865,9 +900,9 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
 <!-- ============ MECHINA ============ -->
 <section class="page" data-route="mechina" data-title="המכינה למנהיגות ערכית · אמי״ת פתח תקווה">
  <div class="phero"><div class="wrap">
-  <div><div class="crumb"><a href="#">ראשי</a> / המכינה</div><h1>המכינה למנהיגות ערכית</h1><div class="sub">לבנים ולבנות · לימודים, מגורים וחברה במקום אחד</div>
+  <div><div class="crumb"><a href="#">ראשי</a> / המכינה</div><h1>המכינה למנהיגות ערכית</h1><div class="sub"><span data-verify="שם המכינה לפי החולצות בתמונות – לאשר">מכינת בראשית</span> · לימודים, מגורים וחברה במקום אחד</div>
    <p class="lead">מסלול שמשלב את הלימודים הטכנולוגיים עם חינוך ערכי, פיתוח מנהיגות ומגורים בקמפוס. החניכים והחניכות מקבלים מלגה חודשית.</p></div>
-  <div class="media"><img src="img/team.webp" alt="סטודנטים צוחקים סביב שולחן" loading="lazy"></div>
+  <div class="media"><img src="img/real/mechina-bridge.webp" alt="חניכי מכינת בראשית בטיול"></div>
  </div></div>
  <div class="wrap"><div class="keyfacts">
   <div><small>עלות</small><b>תוספת של 1,300 ₪ לשנה</b></div>
@@ -888,7 +923,8 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
    <div class="box" data-verify="להשלים: סיפורים אמיתיים של בוגרי/ות המכינה"><h3><svg class="ic"><use href="#i-quote"/></svg>בוגרי המכינה מספרים</h3><p style="color:var(--muted);margin:0">כאן יופיעו 2-3 סיפורים קצרים, עם שם ותמונה, של בוגרים ובוגרות.</p></div>
   </div>
  </div></section>
- <div class="wrap" style="padding-bottom:70px"><div class="ctaband"><div><h2>רוצים לשמוע עוד על המכינה?</h2><p>בואו ליום הפתוח, או כתבו לנו בוואטסאפ.</p></div>
+ <section class="sec soft"><div class="wrap"><div class="head"><h2>רגעים מהמכינה</h2><p>טיולים, ספורט, שיחות ומורשת. ככה נראית שנה במכינה.</p></div><div class="lgal"><button class="gi w2" data-src="img/real/mechina-sea.webp" data-cap="יום בים"><img src="img/real/mechina-sea.webp" alt="יום בים" loading="lazy"><span>יום בים</span></button><button class="gi h2" data-src="img/real/mechina-memorial.webp" data-cap="סיור מורשת באנדרטת אסון המסוקים"><img src="img/real/mechina-memorial.webp" alt="סיור מורשת באנדרטת אסון המסוקים" loading="lazy"><span>סיור מורשת באנדרטת אסון המסוקים</span></button><button class="gi w2" data-src="img/real/volleyball.webp" data-cap="כדורעף בהפסקה"><img src="img/real/volleyball.webp" alt="כדורעף בהפסקה" loading="lazy"><span>כדורעף בהפסקה</span></button><button class="gi h2" data-src="img/real/gym.webp" data-cap="בחדר הכושר"><img src="img/real/gym.webp" alt="בחדר הכושר" loading="lazy"><span>בחדר הכושר</span></button><button class="gi w2" data-src="img/real/mechina-bridge.webp" data-cap="בטיול המכינה"><img src="img/real/mechina-bridge.webp" alt="בטיול המכינה" loading="lazy"><span>בטיול המכינה</span></button><button class="gi w2" data-src="img/real/hall.webp" data-cap="כולם יחד בטקס סוף הסמסטר"><img src="img/real/hall.webp" alt="כולם יחד בטקס סוף הסמסטר" loading="lazy"><span>כולם יחד בטקס סוף הסמסטר</span></button></div></div></section>
+ <div class="wrap" style="padding-block:60px 70px"><div class="ctaband"><div><h2>רוצים לשמוע עוד על המכינה?</h2><p>בואו ליום הפתוח, או כתבו לנו בוואטסאפ.</p></div>
 <div class="btns"><a class="btn navy" href="#openday">הרשמה ליום פתוח</a><a class="btn line" href="https://wa.me/972504845559?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%9B%D7%99%D7%A0%D7%94" target="_blank" rel="noopener"><svg class='ic'><use href='#i-wa'/></svg>וואטסאפ</a></div></div></div>
 </section>
 
@@ -925,24 +961,13 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
  </div></div>
  <section class="sec"><div class="wrap">
   <div class="grid2" style="grid-template-columns:1fr 1fr;align-items:stretch;gap:24px">
-   <article class="pcard"><div class="bp"><svg viewBox='0 0 480 300' aria-hidden='true'>
-<path class='thin' d='M30 262H450'/>
-<rect x='92' y='176' width='296' height='38' rx='6'/>
-<path d='M110 176v-8h260v8'/>
-<rect x='118' y='104' width='112' height='64' rx='4'/><path d='M118 126h112M118 148h112M146 104v64M174 104v64M202 104v64'/>
-<rect x='246' y='116' width='104' height='52' rx='4'/><path d='M246 134h104M246 152h104M272 116v52M298 116v52M324 116v52'/>
-<path d='M376 176V92'/><rect class='hl' x='362' y='74' width='30' height='18' rx='3'/><circle class='hl' cx='377' cy='83' r='5'/>
-<circle cx='140' cy='222' r='40'/><circle cx='140' cy='222' r='16'/><circle cx='340' cy='222' r='40'/><circle cx='340' cy='222' r='16'/>
-<path d='M140 182v-6M340 182v-6'/>
-<rect class='hl' x='206' y='184' width='68' height='22' rx='3'/>
-<path class='thin' d='M174 66L174 98M392 62L410 40'/>
-<text x='174' y='58' text-anchor='middle'>ארגזי מטען</text>
-<text x='410' y='32' text-anchor='middle'>מצלמה</text>
-<text x='240' y='286' text-anchor='middle'>הנעה 4x4 · skid-steer · כ-85 ק״ג</text>
-<text x='240' y='200' text-anchor='middle' style='font-size:10px'>סוללות</text>
-</svg></div><div class="bd"><span class="st">בבנייה</span><h3>רובוט נשיאה לחווה החקלאית</h3>
+   <article class="pcard"><div class="ph"><img src="img/real/robot-render.webp" alt="הדמיה של רובוט הנשיאה בחממה" loading="lazy"><span class="badge">הדמיה</span></div><div class="bd"><span class="st">בבנייה</span><h3>רובוט נשיאה לחווה החקלאית</h3>
     <p>בחווה של המכללה מגדלים בטטות, עגבניות וחצילים, ואין בה טרקטור: הכול נעשה בידיים. הרובוט, 4x4 עם היגוי החלקה (skid-steer), נבנה כדי לשאת את המשקל בין הערוגות.</p>
-    <p>לפני שבונים, מריצים אותו בסימולציה ממוחשבת כדי לבדוק מנועים, הנעה ותכנות.</p></div></article>
+    <p>לפני שבונים, הסטודנטים מתכננים אותו בסימולציה תלת-ממדית: בוחרים מנועים, גלגלי שיניים וגלגלים, ובודקים שהכול עובד.</p></div></article>
+   <article class="pcard"><div class="ph"><img src="img/real/makeathon-visitors.webp" alt="מבקרים מנסים משחק אינטראקטיבי שבנו הסטודנטים" loading="lazy"></div><div class="bd"><span class="st">הוצג בתערוכה</span><h3>מייקאתון אמי״ת</h3>
+    <p data-verify="לאשר פרטים">צוותים של סטודנטים בנו משחקים אינטראקטיביים עם חיישנים ותאורה: שולחן עם כוסות שנדלקות ולוח מטרות שמגיב לפגיעה. בסוף הציגו אותם לקהל, שבא לשחק.</p></div></article>
+   <article class="pcard"><div class="ph"><video src="img/real/hackathon.mp4" poster="img/real/hackathon-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="צוות עובד בהאקתון"></video></div><div class="bd"><span class="st">האקתון</span><h3>פתרון ללוחמים בשטח</h3>
+    <p data-verify="לאשר פרטים">צוות השתתף בהאקתון באוניברסיטת תל אביב ופיתח אב-טיפוס לבעיה אמיתית של לוחמים בשטח, מהרעיון ועד ההצגה מול השופטים.</p></div></article>
    <article class="pcard"><div class="bp"><svg viewBox='0 0 480 300' aria-hidden='true'>
 <path class='thin' d='M30 262H450'/>
 <rect x='150' y='70' width='180' height='130' rx='10'/>
@@ -1091,7 +1116,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
  <div class="phero"><div class="wrap">
   <div><div class="crumb"><a href="#">ראשי</a> / אודות</div><h1>המכללה הטכנולוגית אמי״ת פתח תקווה</h1>
    <p class="lead">מכללה להנדסאים ולטכנאים מבית רשת אמי״ת. אנחנו מאמינים שלומדים הכי טוב דרך עשייה: לימודים שמחברים תאוריה לפרקטיקה, בעבודה צמודה עם התעשייה, לצד ערכים ומנהיגות.</p></div>
-  <div class="media"><img src="img/grad.webp" alt="אולם הרצאות" loading="lazy"></div>
+  <div class="media"><img src="img/real/hall.webp" alt="כל הסטודנטים של המכללה בטקס חלוקת התעודות" style="object-position:50% 60%"></div>
  </div></div>
  <section class="sec"><div class="wrap">
   <div class="cols">
@@ -1100,14 +1125,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
    <div class="box"><h3><svg class="ic"><use href="#i-plus"/></svg>מעבר ללימודים</h3><p style="color:var(--muted);margin:0">קורס שנתי באנגלית, קורס פסיכומטרי, תחרויות ארציות ומכינה למנהיגות.</p></div>
   </div>
   <h2 style="margin-top:60px">הקמפוס</h2>
-  <div class="gal">
-   <div class="media"><img src="img/engine.webp" alt="מנוע רכב פתוח" loading="lazy"></div>
-   <div class="media"><img src="img/tools.webp" alt="מעגל אלקטרוני ומודד" loading="lazy"></div>
-   <div class="media"><img src="img/maint.webp" alt="טכנאי עם קסדה" loading="lazy"></div>
-   <div class="media"><img src="img/quality.webp" alt="עבודה על תוכנית ייצור" loading="lazy"></div>
-   <div class="media"><img src="img/team.webp" alt="סטודנטים עובדים יחד" loading="lazy"></div>
-  </div>
-  <p class="note" data-verify="להחליף בצילומים אמיתיים מהמכללה">תמונות להמחשה. באתר החי יופיעו צילומים מהמעבדות והסטודנטים של המכללה.</p>
+  <div class="lgal"><button class="gi h2" data-src="img/real/lab-lecture.webp" data-cap="הרצאה במעבדת הרכב"><img src="img/real/lab-lecture.webp" alt="הרצאה במעבדת הרכב" loading="lazy"><span>הרצאה במעבדת הרכב</span></button><button class="gi h2" data-src="img/real/lab-test.webp" data-cap="מבחן במעבדה"><img src="img/real/lab-test.webp" alt="מבחן במעבדה" loading="lazy"><span>מבחן במעבדה</span></button><button class="gi w2" data-src="img/real/ceremony.webp" data-cap="טקס חלוקת תעודות"><img src="img/real/ceremony.webp" alt="טקס חלוקת תעודות" loading="lazy"><span>טקס חלוקת תעודות</span></button><button class="gi h2" data-src="img/real/makeathon-team.webp" data-cap="הצוות במייקאתון"><img src="img/real/makeathon-team.webp" alt="הצוות במייקאתון" loading="lazy"><span>הצוות במייקאתון</span></button><button class="gi h2" data-src="img/real/study.webp" data-cap="לומדים יחד"><img src="img/real/study.webp" alt="לומדים יחד" loading="lazy"><span>לומדים יחד</span></button><button class="gi w2" data-src="img/real/hackathon-lib.webp" data-cap="עבודה בהאקתון"><img src="img/real/hackathon-lib.webp" alt="עבודה בהאקתון" loading="lazy"><span>עבודה בהאקתון</span></button><button class="gi w2" data-src="img/real/makeathon-demo.webp" data-cap="הצגת פרויקט לקהל"><img src="img/real/makeathon-demo.webp" alt="הצגת פרויקט לקהל" loading="lazy"><span>הצגת פרויקט לקהל</span></button><button class="gi w2" data-src="img/real/mechina-sea.webp" data-cap="יום בים"><img src="img/real/mechina-sea.webp" alt="יום בים" loading="lazy"><span>יום בים</span></button></div>
   <div class="grid2" style="margin-top:56px">
    <div><h2>הצוות</h2><p style="color:var(--muted)">רכזי המגמות והמורים הם הסיבה שתלמידים ממליצים עלינו. כאן יופיעו האנשים האמיתיים, עם שם, תפקיד ותמונה.</p></div>
    <div class="grid3" style="grid-template-columns:repeat(3,1fr);gap:12px" data-verify="להשלים שמות ותמונות אמיתיים">
@@ -1171,25 +1189,17 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
   <div><div class="crumb"><a href="#">ראשי</a> / חדשות</div><h1>חדשות ואירועים</h1><p class="lead" style="max-width:44em">מה קורה במכללה: פרויקטים, אירועים והישגים של הסטודנטים.</p></div>
  </div></div>
  <section class="sec"><div class="wrap">
-  <div class="newslist" data-verify="ידיעות לדוגמה – יוחלפו בידיעות ותמונות אמיתיות">
-   <article class="nitem"><div class="bp"><svg viewBox='0 0 480 300' aria-hidden='true'>
-<path class='thin' d='M30 262H450'/>
-<rect x='92' y='176' width='296' height='38' rx='6'/>
-<path d='M110 176v-8h260v8'/>
-<rect x='118' y='104' width='112' height='64' rx='4'/><path d='M118 126h112M118 148h112M146 104v64M174 104v64M202 104v64'/>
-<rect x='246' y='116' width='104' height='52' rx='4'/><path d='M246 134h104M246 152h104M272 116v52M298 116v52M324 116v52'/>
-<path d='M376 176V92'/><rect class='hl' x='362' y='74' width='30' height='18' rx='3'/><circle class='hl' cx='377' cy='83' r='5'/>
-<circle cx='140' cy='222' r='40'/><circle cx='140' cy='222' r='16'/><circle cx='340' cy='222' r='40'/><circle cx='340' cy='222' r='16'/>
-<path d='M140 182v-6M340 182v-6'/>
-<rect class='hl' x='206' y='184' width='68' height='22' rx='3'/>
-<path class='thin' d='M174 66L174 98M392 62L410 40'/>
-<text x='174' y='58' text-anchor='middle'>ארגזי מטען</text>
-<text x='410' y='32' text-anchor='middle'>מצלמה</text>
-<text x='240' y='286' text-anchor='middle'>הנעה 4x4 · skid-steer · כ-85 ק״ג</text>
-<text x='240' y='200' text-anchor='middle' style='font-size:10px'>סוללות</text>
-</svg></div><div><time>דצמבר 2026</time><h2>בונים רובוט לחווה של המכללה</h2>
+  <div class="newslist" data-verify="פרטים ותאריכים לאישור">
+   <article class="nitem"><button class="gi media" data-src="img/real/ceremony.webp" data-cap="טקס חלוקת תעודות, סמסטר א׳"><img src="img/real/ceremony.webp" alt="סטודנטים עם תעודות ומדליות" loading="lazy"></button><div><time>סמסטר א׳</time><h2>טקס חלוקת תעודות</h2>
+    <p>בסוף הסמסטר הראשון התכנסו כל הסטודנטים במעבדה הגדולה לטקס חלוקת תעודות. המצטיינים קיבלו מדליות וגביעים, וכולם יצאו עם תעודה ותמונה משותפת.</p></div></article>
+   <article class="nitem"><button class="gi media" data-src="img/real/makeathon-visitors.webp" data-cap="מייקאתון אמי״ת"><img src="img/real/makeathon-visitors.webp" alt="מבקרים במייקאתון" loading="lazy"></button><div><time>מייקאתון אמי״ת</time><h2>בנו משחקים, והקהל שיחק</h2>
+    <p>במייקאתון בנו צוותי הסטודנטים משחקים אינטראקטיביים עם חיישנים ותאורה: שולחן עם כוסות שנדלקות בצבעים ולוח מטרות שמגיב לפגיעה.</p>
+    <p>בסוף האירוע הוצגו הפרויקטים לקהל. משפחות, מבקרים ואנשי צוות ניסו את המשחקים בעצמם.</p></div></article>
+   <article class="nitem"><div class="media"><video src="img/real/hackathon.mp4" poster="img/real/hackathon-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="צוות עובד בהאקתון"></video></div><div><time>אוניברסיטת תל אביב</time><h2>האקתון: פתרון ללוחמים בשטח</h2>
+    <p>צוות השתתף בהאקתון באוניברסיטת תל אביב. במשך שעות ארוכות בספרייה הם עבדו על אב-טיפוס לבעיה אמיתית של לוחמים בשטח, והציגו אותו מול השופטים.</p></div></article>
+   <article class="nitem"><button class="gi media" data-src="img/real/robot-sim.webp" data-cap="מתכננים את הרובוט בסימולציה"><img src="img/real/robot-sim.webp" alt="סטודנטים מתכננים רובוט בסימולציה" loading="lazy" style="object-position:50% 55%"></button><div><time>דצמבר 2026</time><h2>בונים רובוט לחווה של המכללה</h2>
     <p>בחווה החקלאית של המכללה מגדלים בטטות, עגבניות וחצילים, וכל העבודה נעשית בידיים. כדי להקל על הסחיבה בין הערוגות, הסטודנטים בונים רובוט נשיאה עם הנעת 4x4 והיגוי החלקה, שיישא ארגזים לאורך השורות.</p>
-    <p>לפני שמרכיבים את החלקים, הרובוט נבנה בסימולציה ממוחשבת: בודקים איך המנועים מתמודדים עם המשקל והשטח, וכותבים את התוכנה שתפעיל אותו. השלב הבא: הרכבת השלדה.</p></div></article>
+    <p>לפני שמרכיבים את החלקים, הסטודנטים מתכננים את הרובוט בסימולציה תלת-ממדית: בוחרים מנועים, גלגלי שיניים וגלגלים, ובודקים איך הוא יתמודד עם המשקל והשטח. השלב הבא: הרכבת השלדה.</p></div></article>
    <article class="nitem"><div class="bp"><svg viewBox='0 0 300 230' aria-hidden='true'><circle cx='150' cy='128' r='66.0'/><path class='hl' d='M153.0 70.3L151.3 77.0L148.7 77.0L147.0 70.3L143.0 70.7L142.5 77.6L139.8 78.0L137.0 71.7L133.1 72.8L133.8 79.6L131.3 80.5L127.4 74.8L123.8 76.5L125.7 83.2L123.4 84.5L118.5 79.6L115.2 81.9L118.3 88.1L116.2 89.8L110.6 85.8L107.8 88.6L111.8 94.2L110.1 96.3L103.9 93.2L101.6 96.5L106.5 101.4L105.2 103.7L98.5 101.8L96.8 105.4L102.5 109.3L101.6 111.8L94.8 111.1L93.7 115.0L100.0 117.8L99.6 120.5L92.7 121.0L92.3 125.0L99.0 126.7L99.0 129.3L92.3 131.0L92.7 135.0L99.6 135.5L100.0 138.2L93.7 141.0L94.8 144.9L101.6 144.2L102.5 146.7L96.8 150.6L98.5 154.2L105.2 152.3L106.5 154.6L101.6 159.5L103.9 162.8L110.1 159.7L111.8 161.8L107.8 167.4L110.6 170.2L116.2 166.2L118.3 167.9L115.2 174.1L118.5 176.4L123.4 171.5L125.7 172.8L123.8 179.5L127.4 181.2L131.3 175.5L133.8 176.4L133.1 183.2L137.0 184.3L139.8 178.0L142.5 178.4L143.0 185.3L147.0 185.7L148.7 179.0L151.3 179.0L153.0 185.7L157.0 185.3L157.5 178.4L160.2 178.0L163.0 184.3L166.9 183.2L166.2 176.4L168.7 175.5L172.6 181.2L176.2 179.5L174.3 172.8L176.6 171.5L181.5 176.4L184.8 174.1L181.7 167.9L183.8 166.2L189.4 170.2L192.2 167.4L188.2 161.8L189.9 159.7L196.1 162.8L198.4 159.5L193.5 154.6L194.8 152.3L201.5 154.2L203.2 150.6L197.5 146.7L198.4 144.2L205.2 144.9L206.3 141.0L200.0 138.2L200.4 135.5L207.3 135.0L207.7 131.0L201.0 129.3L201.0 126.7L207.7 125.0L207.3 121.0L200.4 120.5L200.0 117.8L206.3 115.0L205.2 111.1L198.4 111.8L197.5 109.3L203.2 105.4L201.5 101.8L194.8 103.7L193.5 101.4L198.4 96.5L196.1 93.2L189.9 96.3L188.2 94.2L192.2 88.6L189.4 85.8L183.8 89.8L181.7 88.1L184.8 81.9L181.5 79.6L176.6 84.5L174.3 83.2L176.2 76.5L172.6 74.8L168.7 80.5L166.2 79.6L166.9 72.8L163.0 71.7L160.2 78.0L157.5 77.6L157.0 70.7Z'/><path d='M152.2 113.9L151.6 107.1L148.4 107.1L147.8 113.9L144.9 114.7L141.0 109.0L138.1 110.7L141.0 116.9L138.9 119.0L132.7 116.1L131.0 119.0L136.7 122.9L135.9 125.8L129.1 126.4L129.1 129.6L135.9 130.2L136.7 133.1L131.0 137.0L132.7 139.9L138.9 137.0L141.0 139.1L138.1 145.3L141.0 147.0L144.9 141.3L147.8 142.1L148.4 148.9L151.6 148.9L152.2 142.1L155.1 141.3L159.0 147.0L161.9 145.3L159.0 139.1L161.1 137.0L167.3 139.9L169.0 137.0L163.3 133.1L164.1 130.2L170.9 129.6L170.9 126.4L164.1 125.8L163.3 122.9L169.0 119.0L167.3 116.1L161.1 119.0L159.0 116.9L161.9 110.7L159.0 109.0L155.1 114.7Z'/><circle cx='150' cy='128' r='5'/><path d='M164.2 90.5L170.6 88.2L169.8 85.0L163.0 86.2L161.5 83.6L166.0 78.4L163.6 76.0L158.4 80.5L155.8 79.0L157.0 72.2L153.8 71.4L151.5 77.8L148.5 77.8L146.2 71.4L143.0 72.2L144.2 79.0L141.6 80.5L136.4 76.0L134.0 78.4L138.5 83.6L137.0 86.2L130.2 85.0L129.4 88.2L135.8 90.5L135.8 93.5L129.4 95.8L130.2 99.0L137.0 97.8L138.5 100.4L134.0 105.6L136.4 108.0L141.6 103.5L144.2 105.0L143.0 111.8L146.2 112.6L148.5 106.2L151.5 106.2L153.8 112.6L157.0 111.8L155.8 105.0L158.4 103.5L163.6 108.0L166.0 105.6L161.5 100.4L163.0 97.8L169.8 99.0L170.6 95.8L164.2 93.5Z'/><circle cx='150.0' cy='92.0' r='3'/><path d='M128.2 126.5L134.6 124.2L133.8 121.0L127.0 122.2L125.5 119.6L130.0 114.4L127.6 112.0L122.4 116.5L119.8 115.0L121.0 108.2L117.8 107.4L115.5 113.8L112.5 113.8L110.2 107.4L107.0 108.2L108.2 115.0L105.6 116.5L100.4 112.0L98.0 114.4L102.5 119.6L101.0 122.2L94.2 121.0L93.4 124.2L99.8 126.5L99.8 129.5L93.4 131.8L94.2 135.0L101.0 133.8L102.5 136.4L98.0 141.6L100.4 144.0L105.6 139.5L108.2 141.0L107.0 147.8L110.2 148.6L112.5 142.2L115.5 142.2L117.8 148.6L121.0 147.8L119.8 141.0L122.4 139.5L127.6 144.0L130.0 141.6L125.5 136.4L127.0 133.8L133.8 135.0L134.6 131.8L128.2 129.5Z'/><circle cx='114.0' cy='128.0' r='3'/><path d='M164.2 162.5L170.6 160.2L169.8 157.0L163.0 158.2L161.5 155.6L166.0 150.4L163.6 148.0L158.4 152.5L155.8 151.0L157.0 144.2L153.8 143.4L151.5 149.8L148.5 149.8L146.2 143.4L143.0 144.2L144.2 151.0L141.6 152.5L136.4 148.0L134.0 150.4L138.5 155.6L137.0 158.2L130.2 157.0L129.4 160.2L135.8 162.5L135.8 165.5L129.4 167.8L130.2 171.0L137.0 169.8L138.5 172.4L134.0 177.6L136.4 180.0L141.6 175.5L144.2 177.0L143.0 183.8L146.2 184.6L148.5 178.2L151.5 178.2L153.8 184.6L157.0 183.8L155.8 177.0L158.4 175.5L163.6 180.0L166.0 177.6L161.5 172.4L163.0 169.8L169.8 171.0L170.6 167.8L164.2 165.5Z'/><circle cx='150.0' cy='164.0' r='3'/><path d='M200.2 126.5L206.6 124.2L205.8 121.0L199.0 122.2L197.5 119.6L202.0 114.4L199.6 112.0L194.4 116.5L191.8 115.0L193.0 108.2L189.8 107.4L187.5 113.8L184.5 113.8L182.2 107.4L179.0 108.2L180.2 115.0L177.6 116.5L172.4 112.0L170.0 114.4L174.5 119.6L173.0 122.2L166.2 121.0L165.4 124.2L171.8 126.5L171.8 129.5L165.4 131.8L166.2 135.0L173.0 133.8L174.5 136.4L170.0 141.6L172.4 144.0L177.6 139.5L180.2 141.0L179.0 147.8L182.2 148.6L184.5 142.2L187.5 142.2L189.8 148.6L193.0 147.8L191.8 141.0L194.4 139.5L199.6 144.0L202.0 141.6L197.5 136.4L199.0 133.8L205.8 135.0L206.6 131.8L200.2 129.5Z'/><circle cx='186.0' cy='128.0' r='3'/><path d='M141 64.0v-12a9 9 0 0 1 18 0v12'/><circle cx='150' cy='32.0' r='16'/><path class='thin' d='M84.0 208.0h132.0'/><text x='150' y='226.0' text-anchor='middle' style='font-size:10px'>הדפסה אחת · בלי הרכבה</text></svg></div><div><time>נובמבר 2026</time><h2>המתנה של יום הפתוח: גלגלי שיניים שמסתובבים</h2>
     <p>כל מי שמגיע ליום הפתוח מקבל מתנה קטנה שמסבירה בדיוק מה עושים כאן: מחזיק מפתחות עם מערכת גלגלי שיניים פלנטרית שמסתובבת באמת.</p>
     <p>המחזיק מודפס בתלת-ממד בהדפסה אחת, בלי הרכבה. הגלגלים מודפסים כבר בתוך הטבעת, עם מרווח מדויק שמאפשר להם להסתובב בלי ליפול. נדרשו כמה הדפסות ניסיון עד שזה עבד.</p></div></article>
@@ -1298,6 +1308,7 @@ body.draft [data-verify]::after{content:attr(data-verify);position:absolute;inse
  <a href="tel:039345008"><svg class="ic"><use href="#i-phone"/></svg>03-9345008</a>
  <a class="reg" href="#openday">הרשמה ליום פתוח</a>
 </nav>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תצוגת תמונה" hidden><button class="lbx" aria-label="סגירה">×</button><button class="lbp" aria-label="התמונה הקודמת">›</button><button class="lbn" aria-label="התמונה הבאה">‹</button><figure><img alt=""><figcaption></figcaption></figure></div>
 <a class="wafloat" href="https://wa.me/972504845559?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%9B%D7%9C%D7%9C%D7%94" target="_blank" rel="noopener" aria-label="שיחה בוואטסאפ"><svg class="ic"><use href="#i-wa"/></svg></a>
 <button class="draftbtn" aria-pressed="false" id="draftbtn"><i></i>מה כאן לדוגמה?</button>
 
@@ -1309,6 +1320,10 @@ const pages=$$('.page'), links=$$('nav.main a, .mnav a'), mnav=$('#mnav'), mbtn=
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, hasIO='IntersectionObserver' in window;
 const still=()=>reduce||H.classList.contains('a11y-still');
 let firstRoute=true;
+function vidSync(page){
+  const p=page||$('.page.on');
+  $$('video').forEach(v=>{ if(still()){ v.pause(); v.removeAttribute('autoplay'); } else if(p && v.closest('.page')===p){ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); } else v.pause(); });
+}
 const QUIZ=[["שבת בבוקר, יש לך שעתיים פנויות. מה הכי מושך?", [["לפתוח מכסה מנוע ולהבין למה הרכב עושה רעש", "t"], ["לתכנן אירוע ולדאוג שהכול יעבוד בזמן", "i"], ["לבנות משהו בעצמך: מדף, רחפן או מכונה קטנה", "m"]]], ["בעבודה בקבוצה, את/ה בדרך כלל...", [["זה שמוצא איפה התקלה", "t"], ["זה שמחלק משימות ובודק שעומדים בזמנים", "i"], ["זה שמרכיב ובונה בפועל", "m"]]], ["איזה סרטון היית רואה עד הסוף?", [["השוואה בין רכבים חשמליים חדשים", "t"], ["איך מפעל ממלא מיליון בקבוקים ביום", "i"], ["איך עובדת המערכת ההידראולית של מחפר", "m"]]], ["מה הכי מספק אותך?", [["לגלות תקלה שאף אחד לא הצליח למצוא", "t"], ["לראות תהליך שעבד בזכות התכנון שלך", "i"], ["להפעיל מכונה שתיקנת בעצמך", "m"]]], ["איפה היית רוצה לעבוד בעוד חמש שנים?", [["במרכז שירות של יבואן רכב או בחברת רכב חשמלי", "t"], ["במפעל או בחברת לוגיסטיקה, בתפקיד ניהולי", "i"], ["במפעל, בבית חולים או בחברת אוטומציה", "m"]]], ["באיזו מגמה למדת בתיכון?", [["מכונות או רכב", "tm"], ["תעשייה וניהול, או מנהל עסקי", "ii"], ["מגמה אחרת או עיונית", "tm"]]]], RES={"t": {"name": "תחבורה מתקדמת", "route": "tachbura", "text": "נראה שמעניין אותך להבין איך דברים עובדים, ולמצוא מה לא עובד. במגמה תלמד/י לאבחן ולתקן רכבים מודרניים, כולל היברידי וחשמלי."}, "i": {"name": "תעשייה וניהול", "route": "taasia", "text": "נראה שאת/ה רואה את התמונה הגדולה ואוהב/ת שדברים מתקתקים. במגמה תלמד/י לתכנן, למדוד ולנהל תהליכים ואנשים."}, "m": {"name": "מכונות", "route": "mechanics", "text": "נראה שאת/ה אוהב/ת לבנות ולעבוד בידיים. במגמה תלמד/י הידראוליקה, חשמל ובקרה, ותבנה/י פרויקטים אמיתיים."}}, WA='https://wa.me/972504845559?text=';
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -1320,6 +1335,7 @@ function route(){
   window.scrollTo(0,0);
   if(!firstRoute){ const h1=p.querySelector('h1'); if(h1){ h1.setAttribute('tabindex','-1'); h1.focus({preventScroll:true}); } }
   firstRoute=false;
+  vidSync(p);
   if(p.dataset.route==='quiz') quizStart();
 }
 addEventListener('hashchange',route);
@@ -1380,6 +1396,7 @@ function applyA(){
   H.style.setProperty('--fs',st.fs);
   ['contrast','links','still','font'].forEach(k=>{ H.classList.toggle('a11y-'+k,!!st[k]); const b=$('[data-a="'+k+'"]',ap); if(b) b.setAttribute('aria-pressed',!!st[k]); });
   try{ localStorage.setItem('a11y',JSON.stringify(st)); }catch(e){}
+  vidSync();
 }
 applyA();
 const openA=o=>{ ap.hidden=!o; ab.setAttribute('aria-expanded',o); if(o) $('.a11yg button',ap).focus(); };
@@ -1469,6 +1486,21 @@ function cdTick(){ cds.forEach(c=>{
   $('[data-u=d]',c).textContent=d; $('[data-u=h]',c).textContent=String(h).padStart(2,'0'); $('[data-u=m]',c).textContent=String(m).padStart(2,'0');
 }); }
 cdTick(); setInterval(cdTick,30000);
+
+/* photo lightbox */
+const lb=$('#lb'), lbImg=$('img',lb), lbCap=$('figcaption',lb); let lbList=[], lbI=0, lbRet=null;
+function lbShow(i){ lbI=(i+lbList.length)%lbList.length; const b=lbList[lbI]; lbImg.src=b.dataset.src; lbImg.alt=b.dataset.cap||''; lbCap.textContent=b.dataset.cap||''; $('.lbp',lb).hidden=$('.lbn',lb).hidden=lbList.length<2; }
+function lbClose(){ lb.hidden=true; lbImg.removeAttribute('src'); if(lbRet) lbRet.focus(); }
+document.addEventListener('click',e=>{
+  const g=e.target.closest('.gi[data-src]'); if(!g) return;
+  const grp=g.closest('.lgal,.newslist')||document; lbList=$$('.gi[data-src]',grp); lbRet=g;
+  lbShow(lbList.indexOf(g)); lb.hidden=false; $('.lbx',lb).focus();
+});
+$('.lbx',lb).addEventListener('click',lbClose);
+$('.lbp',lb).addEventListener('click',()=>lbShow(lbI-1));
+$('.lbn',lb).addEventListener('click',()=>lbShow(lbI+1));
+lb.addEventListener('click',e=>{ if(e.target===lb) lbClose(); });
+document.addEventListener('keydown',e=>{ if(lb.hidden) return; if(e.key==='Escape') lbClose(); else if(e.key==='ArrowLeft') lbShow(lbI+1); else if(e.key==='ArrowRight') lbShow(lbI-1); });
 
 route();
 }
